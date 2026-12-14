@@ -317,6 +317,19 @@ const explicar = e => {
 
 /* ---------- datos de la lista ---------- */
 let yo = '', sha = null, extra = {}, niveles = [], original = '', cambios = [], ocupado = false, repoCargado = '';
+// Mientras no exista lista.json, la página muestra su copia de respaldo; aquí se
+// empieza con la misma para que se pueda mover, editar o quitar.
+// Tiene que ser igual a RESPALDO en index.html.
+const RESPALDO = [
+  {
+    nombre: 'Invisible Electroman Adventures',
+    verificador: 'Shion',
+    video: 'https://youtu.be/HZc1TM_nZpM',
+    registros: [
+      { jugador: 'Shion', progreso: 100 },
+    ],
+  },
+];
 const CONOCIDOS = ['nombre', 'verificador', 'video', 'creadores', 'publicador', 'requisito', 'registros'];
 const normalizar = lista => (Array.isArray(lista) ? lista : []).filter(n => n && typeof n === 'object').map(n => ({
   ...n,
@@ -356,8 +369,9 @@ const cargar = async () => {
     usarArchivo(deBase64(d.content), d.sha);
   } catch (e) {
     if (e.status !== 404) throw e;
-    // todavía no existe lista.json: se crea al guardar por primera vez
-    extra = {}; niveles = []; sha = null; original = textoLista(); cambios = [];
+    // todavía no existe lista.json: se empieza con lo mismo que muestra la página
+    // y el archivo se crea al guardar por primera vez
+    extra = {}; niveles = normalizar(RESPALDO); sha = null; original = textoLista(); cambios = [];
   }
   pintar();
 };
