@@ -1,0 +1,26 @@
+{
+  "niveles": [
+    {
+      "nombre": "Invisible Electroman Adventures",
+      "verificador": "Shion",
+      "video": "https://youtu.be/HZc1TM_nZpM",
+      "registros": [
+        {
+          "jugador": "Shion",
+          "progreso": 100
+        }
+      ]
+    },
+    {
+      "nombre": "Caramellwave Rebirth",
+      "verificador": "Esteban GD",
+      "video": "https://youtu.be/ChNFe028o1c",
+      "registros": [
+        {
+          "jugador": "Esteban GD",
+          "progreso": 100
+        }
+      ]
+    }
+  ]
+}
