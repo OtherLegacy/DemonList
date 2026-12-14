@@ -21,6 +21,17 @@
           "progreso": 100
         }
       ]
+    },
+    {
+      "nombre": "TWII",
+      "verificador": "Añoña",
+      "video": "https://youtu.be/bbe7t0vUd2c",
+      "registros": [
+        {
+          "jugador": "Añoña",
+          "progreso": 100
+        }
+      ]
     }
   ]
 }
