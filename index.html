@@ -3,323 +3,240 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Editar la Demon List de OtherLegacy</title>
-<meta name="robots" content="noindex">
+<title>Demon list de OtherLegacy</title>
+<meta name="claude:search" content="Página de la demon list de OtherLegacy, un servidor privado de Geometry Dash, que lee sus niveles y récords de lista.json (se editan desde editar.html), en diseño minimalista estilo app de música. Arriba dice Demon List con iconos de lupa y ajustes, y píldoras para Lista, Jugadores y Reglas. La lista va del #1 hacia abajo como un listado de videos con un recuadro gris para la portada; al tocar un nivel se abre su video en YouTube. Tiene ranking de jugadores por puntos, reglas, una pantalla de búsqueda y un panel de ajustes blanco y redondeado, con la forma de la barra lateral de Samsung, que sale desde la derecha al tocar el icono de tres rayas y oscurece un poco el fondo. Fondo blanco, una sola tipografía y casi sin color.">
 <meta name="theme-color" content="#ffffff">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
 <style>
-/* Editor de la demon list: mismo estilo que la lista (blanco, una sola tipografía, píldoras negras y grises) */
-:root{color-scheme:light;--bg:#fff;--ink:#000;--mute:#6b6b6b;--line:#e6e6e6;--soft:#f4f4f4;--pill:#d2d2d2;--campo:#efefef;--rojo:#c62828;--f:Archivo,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+/* Minimalista y siempre en tema claro, con la parte de arriba al estilo de Tidal: título grande, iconos a la derecha y píldoras negras y grises. */
+:root{color-scheme:light;--bg:#fff;--ink:#000;--mute:#6b6b6b;--line:#e6e6e6;--soft:#f4f4f4;--pill:#d2d2d2;--acc:#d4202c;--f:Archivo,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--f);overflow-x:clip}
-h1,h2,h3{font-weight:600;line-height:1.1;margin:0;letter-spacing:-.01em}
-a{color:inherit}
-button,input,select{font:inherit;color:inherit}
+:is(a,button,summary):active{opacity:.7}
+html{scroll-padding-top:16px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--f);overflow-x:clip}
+h1,h2,h3{font-weight:600;line-height:1.05;margin:0;letter-spacing:-.01em}
+a{color:inherit}button,input{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:4px}
 [hidden]{display:none!important}
-:is(a,button,summary):active{opacity:.7}
-.wrap{max-width:760px;margin-inline:auto;padding-inline:max(5vw,16px)}
-.mute{color:var(--mute)}
+.wrap{max-width:1240px;margin-inline:auto;padding-inline:max(5vw,16px)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-
-/* barra de arriba */
-.barra{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:18px;min-height:62px}
-.tt{font-size:22px;font-weight:700;line-height:1.1}
-.sub{margin:2px 0 0;font-size:13px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ico{display:flex;gap:2px;margin-right:-10px;flex:none}
-.ib{display:inline-grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:999px;background:none;color:var(--ink);cursor:pointer;text-decoration:none;flex:none}
-.ib svg{width:23px;height:23px}
-.ib:disabled{opacity:.25;cursor:default}
-
-/* botones y campos */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:44px;padding:0 18px;border:0;border-radius:999px;background:var(--pill);color:#000;font-size:15px;font-weight:600;text-decoration:none;cursor:pointer;white-space:nowrap}
-.btn.pri{background:#000;color:#fff}
-.btn.peligro{background:none;color:var(--rojo);padding-inline:6px}
-.btn.ancho{width:100%;height:50px;font-size:16px}
-.btn:disabled{opacity:.45;cursor:default}
-.t2{font-size:clamp(28px,4vw,34px);font-weight:700;letter-spacing:-.02em}
-.pant{padding-block:26px 120px}
-.campo{display:block;margin-top:18px}
-.campo>span{display:block;margin-bottom:6px;font-size:14px;font-weight:600}
-.campo .op{font-style:normal;font-weight:500;color:var(--mute)}
-.campo small{display:block;margin-top:6px;font-size:13px;line-height:1.4;color:var(--mute)}
-.inp{display:block;width:100%;height:48px;padding:0 16px;border:2px solid transparent;border-radius:14px;background:var(--campo);font-size:16px;outline:none}
-.inp:focus{border-color:#000;background:#fff}
-.inp.mal{border-color:var(--rojo);background:#fff}
-.inp.corto{max-width:140px}
-.err{margin:14px 0 0;font-size:15px;color:var(--rojo)}
-.nota{margin:14px 0 0;font-size:13px;color:var(--mute)}
-
-/* entrar */
-#pEntrar p.intro{margin:12px 0 4px;color:var(--mute)}
-#fEntrar .btn{margin-top:22px}
-.ayuda{margin-top:30px;border-top:1px solid var(--line)}
-.ayuda summary{padding:16px 0;font-weight:600;cursor:pointer}
-.ayuda h3{margin:10px 0 6px;font-size:16px}
-.ayuda ol{margin:0 0 12px;padding-left:22px;font-size:15px}
-.ayuda li{margin:6px 0}
-.ayuda p{font-size:15px;color:var(--mute)}
-
-/* pestañas */
-.pills{display:flex;gap:13px;margin-top:22px}
-.pill{display:inline-flex;align-items:center;height:43px;padding:0 17px;border:0;border-radius:999px;background:var(--pill);color:#000;font-size:15px;font-weight:600;cursor:pointer}
-.pill[aria-current]{background:#000;color:#fff}
-
-/* niveles */
-.herr{display:flex;gap:10px;align-items:center;margin:22px 0 8px}
-.busca{flex:1;display:flex;align-items:center;gap:6px;height:48px;padding:0 14px;border-radius:999px;background:var(--campo)}
-.busca svg{width:20px;height:20px;flex:none;color:var(--mute)}
-.busca input{flex:1;height:100%;border:0;background:none;outline:none;font-size:16px}
-.busca input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
-.nivs{list-style:none;margin:0;padding:0}
-.niv{display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--line)}
-.nivb{flex:1;display:block;padding:14px 0;border:0;background:none;text-align:left;cursor:pointer}
-.nt{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere;font-size:17px;font-weight:600;line-height:1.25}
-.nt .k{margin-right:6px;color:var(--mute);font-weight:500}
-.nm{display:block;margin-top:4px;font-size:14px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.mov{display:flex;flex:none}
-.vacio{margin:0;padding:28px 0;color:var(--mute);font-size:17px}
-
-/* historial */
-.hint2{margin:22px 0 6px;color:var(--mute);font-size:15px}
-.hist{list-style:none;margin:0;padding:0}
-.hi{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
-.hi div{flex:1}
-.hi b{display:block;font-weight:600;overflow-wrap:anywhere}
-.hi span{display:block;margin-top:2px;font-size:14px;color:var(--mute)}
-.hi .actual{flex:none;font-size:14px;font-weight:600;color:var(--mute)}
-
-/* formulario de nivel */
-.fbar{display:flex;align-items:center;gap:6px;margin-left:-10px}
-.mini{margin-top:12px;width:min(240px,70%);aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#e8e8e8}
-.mini img{display:block;width:100%;height:100%;object-fit:cover}
-.sec{margin:30px 0 4px;font-size:20px}
-.peq{margin:0 0 6px;font-size:14px}
-.recs{list-style:none;margin:0 0 12px;padding:0}
-.rec{display:flex;align-items:center;gap:8px;margin-top:10px}
-.rec .inp{height:46px}
-.rec .nombre{flex:1}
-.pct{display:flex;align-items:center;gap:4px;flex:none}
-.pct .inp{width:76px;padding:0 10px;text-align:right}
-.pct b{font-weight:600;color:var(--mute)}
-.facc{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:30px;padding-top:18px;border-top:1px solid var(--line)}
-.facc .sp{flex:1}
-
-/* barra para guardar (aparece cuando hay cambios) */
-.gbar{position:fixed;z-index:20;left:0;right:0;bottom:0;background:#fff;box-shadow:0 -8px 24px rgba(0,0,0,.08);padding:10px 0 calc(10px + env(safe-area-inset-bottom))}
-.gin{display:flex;align-items:center;gap:10px}
-.gin span{flex:1;font-size:15px;line-height:1.25;color:var(--mute)}
-.gin span b{display:block;color:var(--ink);font-weight:600}
-
-/* avisos y preguntas */
-.aviso{position:fixed;z-index:40;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);padding:12px 18px;border-radius:14px;background:#111;color:#fff;font-size:15px;box-shadow:0 8px 24px rgba(0,0,0,.2)}
-.modal{position:fixed;z-index:50;inset:0;display:grid;place-items:center;padding:20px;background:rgba(0,0,0,.13)}
-.mcaja{width:min(420px,100%);padding:22px 20px 16px;border-radius:26px;background:#fff;box-shadow:0 12px 40px rgba(0,0,0,.16)}
-.mcaja p{margin:0 0 18px;font-size:17px;line-height:1.4}
-.mbtns{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px}
-.cargando{padding:28px 0;color:var(--mute)}
+.mute{color:var(--mute)}
+.t{font-size:clamp(34px,5.2vw,52px);max-width:24ch;text-wrap:balance}
+.empty{margin:0;padding:28px 0;border-top:1px solid var(--line);color:var(--mute);font-size:17px;overflow-wrap:anywhere}
+.cargando{margin:0;padding:28px 0;color:var(--mute);font-size:17px}
+.ib{display:inline-grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:999px;background:none;color:var(--ink);cursor:pointer;text-decoration:none}
+.ib svg{width:25px;height:25px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
-<header class="wrap barra">
-  <div>
-    <h1 class="tt">Editar lista</h1>
-    <p class="sub" id="sub" hidden></p>
-  </div>
-  <div class="ico">
-    <a class="ib" id="ver" href="./" target="_blank" rel="noopener" aria-label="Ver la lista" title="Ver la lista"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-    <button class="ib" id="salir" type="button" aria-label="Salir" title="Salir" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 16l-4-4 4-4M6 12h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-  </div>
+<style>
+.top{padding-top:62px}
+/* La barra de "Demon List" va fija arriba: se esconde al bajar y vuelve a salir, siguiendo el dedo, en cuanto subes un poco */
+.cab{position:fixed;z-index:10;top:0;left:0;right:0;background:var(--bg);will-change:transform}
+.cab::after{content:"";position:absolute;left:0;right:0;top:100%;height:16px;background:linear-gradient(var(--bg),rgba(255,255,255,0));pointer-events:none}
+.cab.anim{transition:transform .18s ease-out}
+.cabin{display:flex;align-items:center;justify-content:space-between;gap:12px;height:62px;padding-top:18px}
+.ttl{font-size:22px;font-weight:700;letter-spacing:-.01em;line-height:1.1;text-decoration:none}
+.ico{display:flex;gap:2px;margin-right:-10px}
+.nav{display:flex;gap:13px;margin:26px calc(-1 * max(5vw,16px)) 0;padding-inline:max(5vw,16px);overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{flex:none;display:inline-flex;align-items:center;height:43px;padding:0 17px;border-radius:999px;background:var(--pill);color:#000;font-size:15px;font-weight:600;text-decoration:none}
+.nav a[aria-current]{background:#000;color:#fff}
+.intro{padding-block:36px 26px}
+.intro p{margin:14px 0 0;font-size:15px;color:var(--mute)}
+</style>
+<header class="wrap top" id="top">
+  <div class="cab" id="cab"><div class="wrap cabin">
+    <a class="ttl" href="#lista">Demon List</a>
+    <div class="ico">
+      <a class="ib" href="#buscar" aria-label="Buscar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a>
+      <button class="ib" type="button" id="btnAjustes" aria-label="Ajustes" aria-expanded="false" aria-controls="panel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    </div>
+  </div></div>
+  <nav class="nav" aria-label="Secciones">
+    <a href="#lista" aria-current="page">Lista</a>
+    <a href="#jugadores">Jugadores</a>
+    <a href="#reglas">Reglas</a>
+  </nav>
 </header>
 
+<style>
+/* Panel de ajustes con la forma de la barra lateral de Samsung: recuadro blanco y redondeado que sale
+   desde la derecha, justo debajo de la barra de arriba (así nunca tapa el icono de tres rayas).
+   Detrás, la pantalla se oscurece apenas un poco. */
+.ib[aria-expanded="true"]{background:#ececec}
+.velo{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.13);touch-action:none}
+.velo.suelto{pointer-events:none} /* mientras se aclara al cerrar, ya no estorba */
+.panel{position:fixed;z-index:30;top:72px;bottom:max(14px,calc(env(safe-area-inset-bottom) + 8px));right:10px;width:min(300px,calc(100vw - 72px));display:flex;flex-direction:column;padding:22px 20px 20px;border-radius:26px;background:#fff;box-shadow:0 12px 40px rgba(0,0,0,.16),0 1px 3px rgba(0,0,0,.08);overflow:hidden;overscroll-behavior:contain;touch-action:none;will-change:transform}
+.panel.desborda{overflow-y:auto;touch-action:pan-y} /* si no cabe (celular acostado), se puede bajar dentro */
+.panel:focus{outline:none}
+.ptit{font-size:22px;font-weight:700}
+.psec{margin:24px 0 2px;font-size:14px;font-weight:600;color:var(--mute)}
+.sw{position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;padding:10px 0;cursor:pointer}
+.sw b{display:block;font-weight:600}
+.sw small{display:block;font-size:14px;line-height:1.35;color:var(--mute)}
+.sw input{position:absolute;opacity:0;pointer-events:none}
+.sw i{flex:none;position:relative;width:46px;height:28px;border-radius:999px;background:var(--pill);transition:background .15s}
+.sw i::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .15s}
+.sw input:checked+i{background:#000}
+.sw input:checked+i::after{transform:translateX(18px)}
+.sw input:focus-visible+i{outline:2px solid var(--ink);outline-offset:3px}
+</style>
+<div class="velo" id="velo" hidden></div>
+<aside class="panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="ptit" tabindex="-1" hidden>
+  <h2 class="ptit" id="ptit">Ajustes</h2>
+  <h3 class="psec">Lista</h3>
+  <label class="sw"><span><b>Mostrar puntos</b><small>Los puntos de cada nivel en la lista.</small></span><input type="checkbox" role="switch" id="op-pts" checked><i></i></label>
+</aside>
+
+<style>
+/* al final de cada página queda el mismo espacio que hay entre el texto de arriba y lo primero de la página */
+.lay{padding-bottom:calc(26px + .2 * clamp(34px,5.2vw,52px))}
+/* Lista, Jugadores y Reglas van de lado a lado: se deslizan con el dedo y se enganchan como carrusel */
+.pager{overflow:hidden;touch-action:pan-y pinch-zoom}
+.pista{display:flex;align-items:flex-start;will-change:transform}
+.pg{flex:0 0 100%;min-width:0}
+.arr :is(a,button):active{opacity:1}
+.rows{list-style:none;margin:0 -8px;padding:0;display:grid;gap:6px}
+.rows .row{display:grid;grid-template-columns:clamp(132px,38%,320px) minmax(0,1fr);gap:clamp(12px,2.5vw,22px);align-items:center;padding:8px;border-radius:14px;text-decoration:none}
+.rows a.row:hover{background:var(--soft)}
+.th{position:relative;display:block;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#e8e8e8}
+.th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* los nombres de los niveles van un poquito más angostos (Archivo lo permite sin cambiar su altura):
+   así caben más palabras por renglón en celulares angostos, sin achicar la miniatura */
+.rows h3{font-size:clamp(17px,2vw,21px);line-height:1.2;font-variation-settings:"wdth" 96}
+/* el nombre ocupa máximo dos renglones: si es más largo (o es una sola palabra larguísima), termina en "…"
+   y el renglón del verificador y los puntos siempre se ve, sin salirse de la altura de la portada */
+.rows h3{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
+.rows h3 .k{margin-right:6px;color:var(--mute);font-weight:500}
+/* verificador y puntos en un solo renglón, como en un listado de videos: "✓ Shion · 250 pts".
+   Así el texto no se sale por debajo de la portada; si el nombre es muy largo, se corta con "…" */
+.who{display:flex;align-items:center;gap:6px;margin:6px 0 0;font-size:14px;color:var(--mute);white-space:nowrap}
+.vf{display:inline-flex;align-items:center;gap:4px;min-width:0}
+.vf svg{width:14px;height:14px;flex:none}
+.nv{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.pts{flex:none}
+.pts::before{content:"·";content:"·" / "";margin-right:6px}
+.pts b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+@media (min-width:700px){.rows h3{font-size:22px}.who{margin-top:8px;font-size:15px}.vf svg{width:15px;height:15px}}
+.sin-pts .pts{display:none}
+</style>
 <main>
-<!-- revisando la clave guardada -->
-<p class="wrap cargando" id="pInicio">Cargando…</p>
-
-<!-- entrar con la clave de GitHub -->
-<section class="wrap pant" id="pEntrar" hidden>
-  <h2 class="t2">Entra para editar</h2>
-  <p class="intro">Los cambios se guardan en el repositorio de GitHub de la lista. Necesitas una clave de GitHub con permiso para escribir ahí.</p>
-  <form id="fEntrar" novalidate>
-    <label class="campo"><span>Repositorio</span><input class="inp" id="repo" placeholder="usuario/repositorio" autocomplete="off" autocapitalize="off" spellcheck="false"><small>La cuenta u organización de GitHub y el nombre del repositorio, como OtherLegacy/DemonList. Si abres el editor desde la página de la lista, se llena solo.</small></label>
-    <label class="campo"><span>Clave de GitHub (token)</span><input class="inp" id="token" type="password" placeholder="ghp_…" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
-    <label class="campo"><span>Tu nombre en el historial <i class="op">(opcional)</i></span><input class="inp" id="apodo" maxlength="40" placeholder="Tu apodo" autocomplete="off"><small>Así aparecen tus cambios en el historial. Si lo dejas vacío, aparece tu usuario de GitHub.</small></label>
-    <p class="err" id="eEntrar" role="alert" hidden></p>
-    <button class="btn pri ancho" type="submit" id="bEntrar">Entrar</button>
-    <p class="nota">La clave se guarda solo en este dispositivo. Para borrarla de aquí, toca el botón de salir.</p>
-  </form>
-  <details class="ayuda">
-    <summary>¿Cómo saco mi clave?</summary>
-    <ol>
-      <li>Si eres ayudante, primero pídele al dueño que te invite al repositorio (en el repositorio: Settings → Collaborators and teams → Add people) y acepta la invitación.</li>
-      <li>Abre <a href="https://github.com/settings/tokens/new?scopes=public_repo&amp;description=Demon%20List" target="_blank" rel="noopener">este enlace</a> para crear una clave "classic".</li>
-      <li>Deja marcada la casilla "public_repo", elige cuándo vence y toca "Generate token".</li>
-      <li>Copia la clave y pégala aquí.</li>
-    </ol>
-    <p>Esta clave sirve igual para el dueño y para los ayudantes. Las claves "fine-grained" no funcionan para colaboradores.</p>
-    <p>Si tu clave vence o la borras en GitHub, aquí te pedirá una nueva.</p>
-  </details>
+<div class="pager" id="pager"><div class="pista" id="pista">
+<section class="pg" data-v="lista">
+  <div class="wrap intro">
+    <h1 class="t">Los demons más difíciles&nbsp;de OtherLegacy</h1>
+  </div>
+  <div class="wrap lay"><div id="list"><p class="cargando">Cargando la lista…</p></div></div>
 </section>
 
-<!-- editor -->
-<section id="pEditor" hidden>
-  <nav class="wrap pills" aria-label="Secciones">
-    <button class="pill" type="button" data-tab="niveles" aria-current="page">Niveles</button>
-    <button class="pill" type="button" data-tab="historial">Historial</button>
-  </nav>
-  <div class="wrap pant" id="tNiveles" style="padding-top:0">
-    <div class="herr">
-      <label class="busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="sr">Buscar nivel</span><input id="filtro" type="search" placeholder="Buscar nivel" autocomplete="off" enterkeyhint="search"></label>
-      <button class="btn pri" type="button" id="bNuevo">+ Agregar</button>
+<style>
+.vista{padding-bottom:33px}
+/* Ranking como la lista de demons: círculo gris para la foto de perfil, nombre y puntos */
+.pl{list-style:none;margin:0 -8px;padding:0;display:grid;gap:6px}
+.pl li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(12px,2.5vw,22px);align-items:center;padding:8px}
+.pl li.empty{display:block}
+.foto{display:block;width:64px;height:64px;border-radius:50%;background:#e8e8e8}
+.pl h3{font-size:clamp(17px,2vw,21px);line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} /* un solo renglón: si el nombre no cabe, "…" */
+.pl h3 .k{margin-right:6px;color:var(--mute);font-weight:500}
+.lp{margin:6px 0 0;font-size:14px;color:var(--mute)}
+.lp b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+@media (min-width:700px){.foto{width:80px;height:80px}.pl h3{font-size:22px}.lp{margin-top:8px;font-size:15px}}
+.bar{position:relative;display:block;height:6px;border-radius:3px;background:var(--line)}
+.bar i{position:absolute;left:0;top:0;bottom:0;width:var(--w);border-radius:3px;background:var(--mute)}
+.cv .bar i{background:var(--ink)}
+</style>
+<section class="pg vista" data-v="jugadores">
+  <div class="wrap intro">
+    <h2 class="t">Ranking de jugadores</h2>
+    <p>Cada récord suma puntos según el lugar del nivel.</p>
+  </div>
+  <div class="wrap"><ol class="pl" id="lb"></ol></div>
+</section>
+
+<style>
+.rg{display:grid;gap:56px}
+@media (min-width:900px){.rg{grid-template-columns:repeat(2,minmax(0,1fr));gap:72px;align-items:start}}
+.rg h3{font-size:20px;padding-bottom:12px;border-bottom:1px solid var(--ink)}
+.rl{list-style:none;margin:0;padding:0}
+.rl li{padding:14px 0;border-bottom:1px solid var(--line)}
+.rg p{margin:16px 0 0}
+.curve{display:grid;gap:12px;margin:22px 0 6px}
+.cv{display:grid;grid-template-columns:40px minmax(0,1fr) 52px;gap:14px;align-items:center;font-variant-numeric:tabular-nums}
+.cv>b{font-weight:500;color:var(--mute)}
+.cv>span:last-child{text-align:right;font-weight:600}
+.rg .exm{padding:14px 16px;border-radius:12px;background:var(--soft);font-size:15px}
+.vista[data-v=reglas]{padding-bottom:35px}
+</style>
+<section class="pg vista" data-v="reglas">
+  <div class="wrap intro">
+    <h2 class="t">Reglas</h2>
+    <p>Qué se necesita para enviar un récord y cómo se cuentan los puntos.</p>
+  </div>
+  <div class="wrap rg">
+    <div>
+      <h3>Para enviar un récord</h3>
+      <ul class="rl">
+        <li>Graba el intento completo, desde 0% hasta tu porcentaje, sin cortes ni ediciones.</li>
+        <li>Que se escuche el audio del juego. Del #1 al #10 también pedimos clicks audibles.</li>
+        <li>Nada de hacks ni macros: noclip, speedhack, bots o cualquier mod que dé ventaja.</li>
+        <li>Puedes usar una versión de bajo detalle (LDM) si no cambia el gameplay.</li>
+        <li>Los récords parciales se aceptan del #1 al #75 y solo si llegas al requisito del nivel.</li>
+        <li>Las posiciones se deciden con la opinión de quienes ya pasaron cada nivel.</li>
+      </ul>
     </div>
-    <ol class="nivs" id="nivs"></ol>
-    <p class="vacio" id="vacio" hidden></p>
-  </div>
-  <div class="wrap pant" id="tHistorial" style="padding-top:0" hidden>
-    <p class="hint2">Cada vez que alguien guarda, queda aquí. Puedes cargar una versión anterior, revisarla y guardarla para regresar a ella.</p>
-    <ol class="hist" id="hist"></ol>
-  </div>
-</section>
-
-<!-- agregar o editar un nivel -->
-<section class="wrap pant" id="pForm" hidden>
-  <div class="fbar">
-    <button class="ib" type="button" id="fAtras" aria-label="Volver"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-    <h2 class="t2" id="fTit">Nuevo nivel</h2>
-  </div>
-  <form id="fNivel" novalidate>
-    <label class="campo"><span>Nombre del nivel</span><input class="inp" id="fNombre" autocomplete="off"></label>
-    <label class="campo"><span>Verificador</span><input class="inp" id="fVer" list="nombres" autocomplete="off"></label>
-    <label class="campo"><span>Video de YouTube</span><input class="inp" id="fVideo" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://youtu.be/…"><small>Pega el link tal cual, aunque traiga ?si=… al final.</small></label>
-    <div class="mini" id="fMini" hidden><img alt="Portada del video"></div>
-    <label class="campo"><span>Posición</span><input class="inp corto" id="fPos" type="number" inputmode="numeric" min="1" step="1"><small id="fPosAyuda"></small></label>
-    <label class="campo"><span>Creadores <i class="op">(opcional)</i></span><input class="inp" id="fCre" autocomplete="off" placeholder="Separados por comas"><small>Sirve para encontrar el nivel por su creador en Buscar.</small></label>
-    <label class="campo"><span>Requisito para récords parciales <i class="op">(opcional)</i></span><input class="inp corto" id="fReq" type="number" inputmode="numeric" min="1" max="99" step="1" placeholder="%"><small>El % mínimo para que cuente un récord que no llegó al 100%. Sin requisito, solo cuentan los récords al 100%.</small></label>
-    <h3 class="sec">Récords</h3>
-    <p class="peq mute">El verificador ya cuenta con 100%, no hace falta agregarlo.</p>
-    <ul class="recs" id="fRecs"></ul>
-    <button class="btn" type="button" id="fAddRec">+ Agregar récord</button>
-    <p class="err" id="eForm" role="alert" hidden></p>
-    <div class="facc">
-      <button class="btn peligro" type="button" id="fBorrar">Quitar nivel</button>
-      <span class="sp"></span>
-      <button class="btn" type="button" id="fCancelar">Cancelar</button>
-      <button class="btn pri" type="submit">Listo</button>
+    <div>
+      <h3>Cómo se reparten los puntos</h3>
+      <p>El #1 vale 250 puntos y el valor baja rápido en los primeros lugares; del #40 en adelante todos valen cerca de 15.</p>
+      <div class="curve" id="curve" role="img" aria-label="Puntos que da cada lugar de la lista"></div>
+      <p>Del #76 al #150 solo cuentan los récords al 100%. Del #151 en adelante el nivel pasa a legado y ya no da puntos.</p>
+      <p>Un récord parcial vale entre la cuarta parte y la mitad de los puntos del nivel, según qué tan arriba del requisito llegues.</p>
+      <p class="exm" id="ex"></p>
     </div>
-  </form>
+  </div>
 </section>
-<datalist id="nombres"></datalist>
+</div></div>
+
+<style>
+.pant{padding-bottom:72px}
+.sbusca{padding-block:14px 22px}
+.spill{display:flex;align-items:center;height:58px;padding:0 12px 0 6px;border-radius:999px;background:#efefef}
+.sback{flex:none;display:grid;place-items:center;width:46px;height:46px;padding:0;border:0;border-radius:999px;background:none;color:var(--ink);cursor:pointer}
+.sback svg{width:24px;height:24px}
+.spill input{flex:1;height:100%;min-width:0;padding:0 8px 0 6px;border:0;background:none;outline:none;font-size:18px;color:var(--ink)}
+.spill input::placeholder{color:#7a7a7a}
+.spill input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none;width:20px;height:20px;cursor:pointer;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='9' fill='%23b5b5b5'/%3E%3Cpath d='m7 7 6 6m0-6-6 6' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center/20px no-repeat}
+.hint{margin:4px 0 0;color:var(--mute)}
+</style>
+<section class="wrap pant" data-v="buscar" hidden>
+  <div class="sbusca">
+    <div class="spill">
+      <button class="sback" type="button" data-volver aria-label="Volver"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <input id="q" type="search" placeholder="Busca un nivel o verificador" aria-label="Buscar niveles" autocomplete="off" enterkeyhint="search">
+    </div>
+  </div>
+  <div id="res"></div>
+</section>
 </main>
-
-<div class="gbar" id="gbar" hidden>
-  <div class="wrap gin">
-    <span id="gTxt"></span>
-    <button class="btn" type="button" id="gDesc">Descartar</button>
-    <button class="btn pri" type="button" id="gOk">Guardar</button>
-  </div>
-</div>
-<div class="aviso" id="aviso" role="status" aria-live="polite" hidden></div>
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTxt" hidden>
-  <div class="mcaja"><p id="mTxt"></p><div class="mbtns" id="mBtns"></div></div>
-</div>
 
 <script>
 {
 /* =====================================================================
-   EDITOR DE LA DEMON LIST
-   - Lee y guarda lista.json en el repositorio de GitHub de la lista, con la
-     clave (token) de quien edita. La lista pública (index.html) lee ese mismo
-     archivo, así que cada cambio guardado sale ahí en más o menos un minuto.
-   - Cada vez que alguien guarda queda en el historial de GitHub, con su nombre;
-     desde la pestaña Historial se puede volver a una versión anterior.
-   - La clave solo se guarda en el dispositivo de quien edita.
+   DE DÓNDE SALE LA LISTA
+   - Los niveles y sus récords se guardan en lista.json (junto a esta página)
+     y se cambian desde editar.html: ahí se agregan, se mueven de lugar, se
+     editan o se quitan. Para eso no hace falta tocar este archivo.
+   - Cada vez que alguien abre la lista, esta página lee lista.json y hace sola
+     las cuentas: la posición de cada nivel, sus puntos y el ranking de jugadores.
+   - RESPALDO es una copia que solo se usa si no se puede leer lista.json
+     (por ejemplo, si abres este archivo directo en el celular, sin subirlo).
    ===================================================================== */
-const ARCHIVO = 'lista.json';
-const CLAVE_CFG = 'demonlist-editor';
-const API = 'https://api.github.com';
-
-/* ---------- utilidades ---------- */
-const $ = s => document.querySelector(s);
-const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-const norm = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
-// del link de YouTube (youtu.be/…, watch?v=…, shorts/…) o del ID solo, saca el ID de 11 caracteres
-const idVideo = v => {
-  const s = String(v ?? '').trim();
-  const m = s.match(/(?:youtu\.be\/|[?&]v=|\/(?:shorts|embed|live)\/)([\w-]{11})/) || s.match(/^([\w-]{11})(?:[?&#]|$)/);
-  return m ? m[1] : '';
-};
-// texto ⇄ base64 (GitHub manda y recibe el archivo así), respetando acentos y ñ
-const aBase64 = texto => {
-  const b = new TextEncoder().encode(texto);
-  let s = '';
-  for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000));
-  return btoa(s);
-};
-const deBase64 = b64 => new TextDecoder().decode(Uint8Array.from(atob(String(b64).replace(/\s/g, '')), c => c.charCodeAt(0)));
-const rtf = new Intl.RelativeTimeFormat('es-MX', { numeric: 'auto' });
-const cuando = iso => {
-  const d = new Date(iso), s = (Date.now() - d) / 1000;
-  if (s < 60) return 'hace un momento';
-  if (s < 3600) return rtf.format(-Math.round(s / 60), 'minute');
-  if (s < 86400) return rtf.format(-Math.round(s / 3600), 'hour');
-  if (s < 86400 * 7) return rtf.format(-Math.round(s / 86400), 'day');
-  return d.toLocaleDateString('es-MX', { day: 'numeric', month: 'short', year: d.getFullYear() === new Date().getFullYear() ? undefined : 'numeric' });
-};
-const fechaCorta = iso => new Date(iso).toLocaleString('es-MX', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
-
-/* ---------- configuración de este dispositivo ---------- */
-let cfg = { repo: '', token: '', apodo: '' };
-try { Object.assign(cfg, JSON.parse(localStorage.getItem(CLAVE_CFG) || '{}')); } catch (e) {}
-const guardarCfg = () => { try { localStorage.setItem(CLAVE_CFG, JSON.stringify(cfg)); } catch (e) {} };
-// si el editor está en usuario.github.io/repositorio/, el repositorio sale de la dirección
-const repoDeLaPagina = () => {
-  const h = location.hostname.toLowerCase();
-  if (!h.endsWith('.github.io')) return '';
-  const usuario = h.slice(0, -'.github.io'.length), primera = location.pathname.split('/').filter(Boolean)[0] || '';
-  return !primera || /\.html?$/i.test(primera) ? `${usuario}/${usuario}.github.io` : `${usuario}/${primera}`;
-};
-// acepta usuario/repo, el link del repositorio o el que termina en .git
-const limpiarRepo = v => {
-  const s = String(v).trim().replace(/^https?:\/\/(www\.)?github\.com\//i, '').replace(/\.git$/i, '').replace(/^\/+|\/+$/g, '');
-  const p = s.split('/');
-  return p.length >= 2 ? `${p[0]}/${p[1]}` : s;
-};
-const linkLista = repo => {
-  const [u, r] = repo.split('/');
-  return !u || !r ? './' : r.toLowerCase() === `${u.toLowerCase()}.github.io` ? `https://${u}.github.io/` : `https://${u}.github.io/${r}/`;
-};
-
-/* ---------- GitHub ---------- */
-const api = async (ruta, op = {}) => {
-  const headers = { Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', Authorization: 'Bearer ' + cfg.token };
-  if (op.body) headers['Content-Type'] = 'application/json';
-  let r;
-  try { r = await fetch(API + ruta, { ...op, headers, cache: 'no-store' }); }
-  catch (e) { const x = new Error('sin conexión'); x.status = 0; throw x; }
-  let datos = null;
-  try { datos = await r.json(); } catch (e) {}
-  if (!r.ok) { const x = new Error((datos && datos.message) || r.statusText || 'error'); x.status = r.status; throw x; }
-  return datos;
-};
-const explicar = e => {
-  if (e.status === 0) return 'No hay conexión con GitHub. Revisa tu internet e intenta otra vez.';
-  if (e.status === 401) return 'Tu clave ya no funciona (venció o la borraste). Entra con una nueva.';
-  if (e.status === 403 && /rate limit/i.test(e.message)) return 'GitHub está recibiendo demasiadas peticiones. Intenta en unos minutos.';
-  if (e.status === 403) return 'Tu clave no tiene permiso para guardar en este repositorio. Revisa que tenga "Contents: Read and write" (o "public_repo" si es classic).';
-  if (e.status === 404) return 'No encontré el repositorio. Revisa el nombre o que tu clave tenga acceso a él.';
-  return 'GitHub respondió: ' + e.message;
-};
-
-/* ---------- datos de la lista ---------- */
-let yo = '', sha = null, extra = {}, niveles = [], original = '', cambios = [], ocupado = false, repoCargado = '';
-// Mientras no exista lista.json, la página muestra su copia de respaldo; aquí se
-// empieza con la misma para que se pueda mover, editar o quitar.
-// Tiene que ser igual a RESPALDO en index.html.
+const LISTA = { principal: 75, extendida: 150 }; // del #76 solo récords al 100%; del #151 es legado (0 puntos)
+const ARCHIVO_LISTA = 'lista.json';
 const RESPALDO = [
   {
     nombre: 'Invisible Electroman Adventures',
@@ -330,395 +247,575 @@ const RESPALDO = [
     ],
   },
 ];
-const CONOCIDOS = ['nombre', 'verificador', 'video', 'creadores', 'publicador', 'requisito', 'registros'];
-const normalizar = lista => (Array.isArray(lista) ? lista : []).filter(n => n && typeof n === 'object').map(n => ({
-  ...n,
-  nombre: String(n.nombre ?? '').trim(),
-  verificador: String(n.verificador ?? '').trim(),
-  video: String(n.video ?? '').trim(),
-  creadores: Array.isArray(n.creadores) ? n.creadores.map(c => String(c).trim()).filter(Boolean) : [],
-  publicador: String(n.publicador ?? '').trim(),
-  requisito: Number(n.requisito) >= 1 && Number(n.requisito) <= 99 ? Math.round(Number(n.requisito)) : null,
-  registros: (Array.isArray(n.registros) ? n.registros : []).filter(r => r && String(r.jugador ?? '').trim())
-    .map(r => ({ ...r, jugador: String(r.jugador).trim(), progreso: Math.max(0, Math.min(100, Math.round(Number(r.progreso) || 0))) })),
-}));
-// así se escribe cada nivel en lista.json: en orden y sin los campos opcionales vacíos
-const paraGuardar = n => {
-  const o = { nombre: n.nombre, verificador: n.verificador };
-  if (n.video) o.video = n.video;
-  if (n.creadores.length) o.creadores = n.creadores;
-  if (n.publicador) o.publicador = n.publicador;
-  if (n.requisito) o.requisito = n.requisito;
-  for (const [k, v] of Object.entries(n)) if (!CONOCIDOS.includes(k)) o[k] = v; // lo que ya traía, se queda
-  o.registros = n.registros;
-  return o;
-};
-const textoLista = () => JSON.stringify({ ...extra, niveles: niveles.map(paraGuardar) }, null, 2) + '\n';
-const sucio = () => textoLista() !== original;
-const usarArchivo = (texto, nuevoSha) => {
-  const datos = JSON.parse(texto);
-  extra = Array.isArray(datos) ? {} : Object.fromEntries(Object.entries(datos).filter(([k]) => k !== 'niveles'));
-  niveles = normalizar(Array.isArray(datos) ? datos : datos.niveles);
-  sha = nuevoSha;
-  original = textoLista();
-  cambios = [];
-};
-const cargar = async () => {
-  try {
-    const d = await api(`/repos/${cfg.repo}/contents/${ARCHIVO}`);
-    usarArchivo(deBase64(d.content), d.sha);
-  } catch (e) {
-    if (e.status !== 404) throw e;
-    // todavía no existe lista.json: se empieza con lo mismo que muestra la página
-    // y el archivo se crea al guardar por primera vez
-    extra = {}; niveles = normalizar(RESPALDO); sha = null; original = textoLista(); cambios = [];
-  }
-  pintar();
-};
-const anotar = (texto, mover) => {
-  // varios movimientos seguidos del mismo nivel cuentan como uno
-  const u = cambios[cambios.length - 1];
-  if (mover && u && u.mover === mover) cambios[cambios.length - 1] = { texto, mover };
-  else cambios.push({ texto, mover });
-  if (!sucio()) cambios = [];
-  pintar();
-};
-const mensaje = () => {
-  const t = cambios.map(c => c.texto);
-  const m = !t.length ? 'Actualizar la lista' : t.length === 1 ? t[0] : `Actualizar la lista: ${t.join('; ')}`;
-  return m.length > 240 ? m.slice(0, 239) + '…' : m;
+let NIVELES = [], JUG = [], datosListos = false, alListo = null;
+
+/* ---------- utilidades ---------- */
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const norm = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const fmtN = new Intl.NumberFormat('es-MX', { maximumFractionDigits: 1 });
+const pts = v => fmtN.format(v);
+const yt = id => 'https://youtu.be/' + encodeURIComponent(id);
+// del link de YouTube (youtu.be/…, watch?v=…, shorts/…) o del ID solo, saca el ID de 11 caracteres
+const idVideo = v => {
+  const s = String(v ?? '').trim();
+  const m = s.match(/(?:youtu\.be\/|[?&]v=|\/(?:shorts|embed|live)\/)([\w-]{11})/) || s.match(/^([\w-]{11})(?:[?&#]|$)/);
+  return m ? m[1] : '';
 };
 
-/* ---------- pantallas ---------- */
-const mostrar = cual => {
-  $('#pInicio').hidden = true;
-  $('#pEntrar').hidden = cual !== 'entrar';
-  $('#pEditor').hidden = cual !== 'editor';
-  $('#pForm').hidden = cual !== 'form';
-  $('#salir').hidden = cual === 'entrar';
-  $('#sub').hidden = cual === 'entrar' || !yo;
-  $('#sub').textContent = yo ? `${cfg.apodo || '@' + yo} · ${cfg.repo}` : '';
-  $('#ver').href = linkLista(cfg.repo);
-  pintarBarra();
+/* ---------- puntos ----------
+   El #1 vale 250; cada lugar baja la parte variable un 12% y nunca vale menos de 15.
+   Del #76 al #150 solo cuentan récords al 100%; del #151 en adelante es legado (0). */
+const base = pos => pos > LISTA.extendida ? 0 : 15 + 235 * 0.88 ** (pos - 1);
+const valor = (n, p) => {
+  if (p >= 100) return n.pts;
+  // los parciales solo cuentan del #1 al #75 y si el nivel ya tiene su requisito
+  if (n.pos > LISTA.principal || !(n.requisito > 0 && n.requisito < 100) || p < n.requisito) return 0;
+  return n.pts * (0.25 + 0.25 * (p - n.requisito) / (100 - n.requisito));
 };
-let tab = 'niveles';
-const irA = t => {
-  tab = t;
-  document.querySelectorAll('[data-tab]').forEach(b => { if (b.dataset.tab === t) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
-  $('#tNiveles').hidden = t !== 'niveles';
-  $('#tHistorial').hidden = t !== 'historial';
-  if (t === 'historial') pintarHistorial();
+
+/* ---------- lista ---------- */
+const CHECK = '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="currentColor"/><path d="m4.8 8.2 2.1 2.1 4.3-4.5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+// Cada nivel va como en un listado de videos: al tocarlo abre su video en YouTube.
+// Sin video, la fila se queda quieta.
+const fila = n => {
+  const dentro = `
+  <span class="th">${n.video ? `<img src="https://i.ytimg.com/vi/${encodeURIComponent(n.video)}/mqdefault.jpg" alt="" loading="lazy">` : ''}</span>
+  <div>
+    <h3 title="${esc(n.nombre)}"><span class="k">#${n.pos}</span>${esc(n.nombre)}</h3>
+    <p class="who"><span class="vf" title="Verificador: ${esc(n.verificador)}">${CHECK}<span class="sr">Verificado por </span><span class="nv">${esc(n.verificador)}</span></span><span class="pts"><b>${pts(n.pts)}</b> pts</span></p>
+  </div>`;
+  return n.video
+    ? `<li><a class="row" href="${yt(n.video)}" target="_blank" rel="noopener">${dentro}</a></li>`
+    : `<li><div class="row">${dentro}</div></li>`;
 };
-let tAviso;
-const avisar = txt => {
-  const a = $('#aviso');
-  a.textContent = txt; a.hidden = false;
-  clearTimeout(tAviso); tAviso = setTimeout(() => { a.hidden = true; }, 4000);
+
+/* ---------- búsqueda (pantalla aparte) ---------- */
+const q0 = $('#q');
+const pintarBusqueda = () => {
+  const box = $('#res'), raw = q0.value.trim(), q = norm(raw);
+  if (!q) { box.innerHTML = '<p class="hint">Escribe el nombre de un nivel o de su verificador.</p>'; return; }
+  const vis = NIVELES.filter(n => norm([n.nombre, n.verificador, n.publicador, ...(n.creadores || [])].filter(Boolean).join(' ')).includes(q));
+  box.innerHTML = vis.length
+    ? `<ol class="rows">${vis.map(fila).join('')}</ol>`
+    : `<p class="empty">No hay niveles que coincidan con «${esc(raw)}». Prueba con el nombre del nivel o del verificador.</p>`;
 };
-// pregunta con botones; regresa el valor del botón que toques
-const preguntar = (txt, botones) => new Promise(listo => {
-  const m = $('#modal'), cajas = $('#mBtns'), antes = document.activeElement;
-  $('#mTxt').textContent = txt;
-  cajas.innerHTML = '';
-  const cerrar = v => { m.hidden = true; document.removeEventListener('keydown', tecla); if (antes && antes.focus) antes.focus(); listo(v); };
-  const tecla = e => { if (e.key === 'Escape') cerrar(null); };
-  for (const b of botones) {
-    const el = document.createElement('button');
-    el.type = 'button'; el.className = 'btn' + (b.tipo ? ' ' + b.tipo : ''); el.textContent = b.t;
-    el.onclick = () => cerrar(b.v ?? null);
-    cajas.append(el);
+
+/* ---------- con los datos de lista.json se arman la lista y el ranking ---------- */
+const usarDatos = datos => {
+  const lista = Array.isArray(datos) ? datos : datos && Array.isArray(datos.niveles) ? datos.niveles : [];
+  NIVELES = lista.filter(n => n && typeof n === 'object' && n.nombre).map((n, i) => ({
+    ...n,
+    nombre: String(n.nombre),
+    verificador: String(n.verificador ?? ''),
+    pos: i + 1,
+    pts: base(i + 1),
+    video: idVideo(n.video),
+    registros: Array.isArray(n.registros) ? n.registros.filter(r => r && String(r.jugador ?? '').trim()) : [],
+  }));
+  // jugadores: el ranking se arma solo con los registros de cada nivel
+  const J = new Map();
+  for (const n of NIVELES) for (const r of n.registros) {
+    const nombre = String(r.jugador).trim(), p = Number(r.progreso);
+    if (!J.has(nombre)) J.set(nombre, { nombre, pts: 0, comp: 0 });
+    const j = J.get(nombre);
+    j.pts += valor(n, p);
+    if (p >= 100) j.comp++;
   }
-  m.hidden = false;
-  document.addEventListener('keydown', tecla);
-  cajas.lastChild.focus();
+  JUG = [...J.values()].filter(j => j.pts > 0).sort((a, b) => b.pts - a.pts || b.comp - a.comp);
+  $('#list').innerHTML = NIVELES.length
+    ? `<ol class="rows">${NIVELES.map(fila).join('')}</ol>`
+    : '<p class="empty">Todavía no hay niveles en la lista. El primero que se agregue será el #1.</p>';
+  $('#lb').innerHTML = JUG.map((j, i) => `
+<li><span class="foto" aria-hidden="true"></span><div><h3 title="${esc(j.nombre)}"><span class="k">#${i + 1}</span>${esc(j.nombre)}</h3><p class="lp"><b>${pts(j.pts)}</b> pts</p></div></li>`).join('')
+    || '<li class="empty">Todavía no hay récords.</li>';
+  if (!$('[data-v="buscar"]').hidden) pintarBusqueda();
+};
+
+/* ---------- reglas ---------- */
+
+$('#curve').innerHTML = [1, 2, 3, 5, 10, 20, 40, 75].map(p => `<div class="cv"><b>#${p}</b><span class="bar"><i style="--w:${(base(p) / base(1) * 100).toFixed(1)}%"></i></span><span>${pts(base(p))}</span></div>`).join('');
+$('#ex').textContent = `Ejemplo: en el #1, con requisito de 55%, un récord de 88% vale ${pts(base(1) * (0.25 + 0.25 * (88 - 55) / 45))} de ${pts(base(1))} puntos.`;
+
+/* ---------- ajustes (se guardan solo en este navegador) ---------- */
+const AJ = { pts: true };
+try { Object.assign(AJ, JSON.parse(localStorage.getItem('demonlist-ajustes') || '{}')); } catch (e) {}
+const aplicar = () => {
+  document.documentElement.classList.toggle('sin-pts', !AJ.pts);
+};
+[['op-pts', 'pts']].forEach(([id, k]) => {
+  const el = $('#' + id);
+  el.checked = AJ[k];
+  el.addEventListener('change', () => {
+    AJ[k] = el.checked;
+    aplicar();
+    try { localStorage.setItem('demonlist-ajustes', JSON.stringify(AJ)); } catch (e) {}
+  });
+});
+aplicar();
+
+/* ---------- páginas que se deslizan de lado: Lista, Jugadores y Reglas ----------
+   Se cambian deslizando el dedo o tocando las píldoras. Al soltar, la página sigue con la
+   velocidad que traía tu dedo y va frenando suave hasta engancharse, sin tirones (como en Android).
+   Cada vez que llegas a una página (deslizando, con las píldoras o con Atrás y Adelante),
+   empieza desde su principio, aunque antes la hubieras dejado más abajo.
+   Buscar es una pantalla aparte: al volver de ella sigues donde ibas. Ajustes es un panel que sale de lado. */
+const PESTANAS = ['lista', 'jugadores', 'reglas'], PANTALLAS = ['buscar'];
+const pager = $('#pager'), pista = $('#pista'), paginas = [...pista.querySelectorAll(':scope > .pg')];
+let pagina = 'lista', actual = '', ultima = 'lista', desdeDentro = false, yMain = 0, ignorar = false, restaurar = false;
+const topPager = () => pager.getBoundingClientRect().top + scrollY;
+// mueve la pantalla sin que la barra de arriba lo tome como si fuera tu dedo
+const saltar = y => {
+  y = Math.max(0, Math.round(y));
+  const antes = scrollY;
+  if (Math.abs(y - antes) < 1) return;
+  scrollTo(0, y);
+  if (scrollY !== antes) ignorar = true;
+};
+const pag = n => paginas[PESTANAS.indexOf(n)];
+const ancho = () => pager.clientWidth;
+// el carrusel llega por lo menos hasta abajo de la pantalla: aunque la página sea corta (pocos niveles),
+// también se puede deslizar de lado en lo vacío, y eso no agrega espacio de más para bajar
+const ajustarAlto = () => { pager.style.height = Math.max(pag(pagina).offsetHeight, Math.floor(innerHeight - topPager())) + 'px'; };
+// mientras se desliza, el carrusel llega hasta abajo de la pantalla para que las páginas de al lado se vean completas
+const abrirAlto = () => { pager.style.height = Math.max(pag(pagina).offsetHeight, Math.floor(scrollY - topPager() + innerHeight)) + 'px'; };
+// a qué altura queda la pantalla al llegar a la página n (desde: la altura de ahorita): siempre en su principio.
+// Si ya habías bajado, la página empieza justo debajo de la barra de "Demon List" (o hasta arriba, si la barra
+// está escondida); si todavía se ven las píldoras, la parte de arriba se queda como está.
+const destino = (n, desde = scrollY) => {
+  const tp = topPager(), barra = Math.max(0, alto + off); // lo que se ve de la barra de arriba
+  return Math.round(Math.max(0, Math.min(desde, tp - barra, tp + pag(n).offsetHeight - innerHeight)));
+};
+let marcada = '';
+const marcar = n => {
+  if (n === marcada) return;
+  marcada = n;
+  document.querySelectorAll('.nav a').forEach(a => { if (a.getAttribute('href') === '#' + n) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+};
+// las páginas de al lado se acomodan para verse tal como van a quedar cuando llegues a ellas
+// (así, al deslizar ya se ven desde su principio y al llegar nada brinca)
+const vecinas = () => {
+  if (pager.hidden) return;
+  paginas.forEach((p, i) => {
+    const n = PESTANAS[i], d = n === pagina ? 0 : scrollY - destino(n);
+    const t = Math.abs(d) < 0.5 ? '' : `translateY(${d}px)`;
+    if (p.style.transform !== t) p.style.transform = t;
+  });
+};
+// cuando ya llegaste a una página
+const asentar = n => {
+  if (pager.hidden) return marcar(pagina);
+  alListo = null;
+  if (n !== pagina) {
+    const y = destino(n);
+    pagina = n;
+    paginas.forEach(p => { p.style.transform = ''; });
+    pager.style.height = Math.max(pager.offsetHeight, pag(n).offsetHeight) + 'px';
+    saltar(y);
+  }
+  actual = ultima = n;
+  ajustarAlto();
+  vecinas();
+  marcar(n);
+  if (location.hash !== '#' + n && !PANTALLAS.includes(location.hash.slice(1))) location.replace('#' + n); // si vas a Buscar, no la regresa
+};
+
+// la pista: x es dónde está (o a dónde va, si hay una animación en camino)
+let x = 0, mov = null, toque = null, arrastre = false, tragar = false, tragarHasta = 0;
+const quieto = matchMedia('(prefers-reduced-motion: reduce)');
+const poner = px => { x = px; pista.style.transform = `translate3d(${px}px,0,0)`; };
+// la curva sale a la velocidad que traía (s) y frena suave hasta quedar quieta justo en la página
+const curva = (s, u) => u * (s + u * (3 - 2 * s + u * (s - 2)));
+const rapidez = (s, u) => s + u * (6 - 4 * s + 3 * u * (s - 2));
+// la detiene justo donde va y dice a qué velocidad iba (px por ms)
+const frenar = () => {
+  if (!mov) return 0;
+  const m = mov, u = Math.min(1, Math.max(0, ((m.a.currentTime || 0) + m.adelanto) / m.T));
+  mov = null;
+  m.a.onfinish = null;
+  poner(m.x0 + m.d * curva(m.s, u));
+  m.a.cancel();
+  return m.d * rapidez(m.s, u) / m.T;
+};
+// lleva la pista hasta la página n. v: velocidad que ya traía, para seguir sin tirones.
+// conPildora: con una píldora o el teclado sale decidida y va frenando.
+const deslizar = (n, v, conPildora) => {
+  if (mov) frenar();
+  const w = ancho(), meta = -PESTANAS.indexOf(n) * w, d = meta - x, D = Math.abs(d);
+  marcar(n);
+  if (D < 1 || !w || quieto.matches) { poner(meta); return asentar(n); }
+  const vt = v * Math.sign(d); // lo que ya avanzaba hacia esa página
+  const tope = 160 + 120 * Math.min(1.5, D / w); // una página completa: 0.28 s
+  const T = vt > 0.05 ? Math.max(110, Math.min(tope, 2.2 * D / vt)) : tope;
+  let s = vt * T / D;
+  s = conPildora && s >= 0 ? Math.max(2, Math.min(3, s)) : Math.max(-1, Math.min(3, s));
+  const adelanto = conPildora && !v ? 0 : Math.min(8, T / 4), desde = x; // si ya iba moviéndose, no se queda quieta ni un cuadro
+  abrirAlto();
+  vecinas();
+  poner(meta);
+  const a = pista.animate([{ transform: `translate3d(${desde}px,0,0)` }, { transform: `translate3d(${meta}px,0,0)` }],
+    { duration: T, delay: -adelanto, easing: `cubic-bezier(0.3333,${(s / 3).toFixed(4)},0.6667,1)` });
+  mov = { a, n, x0: desde, d, T, s, adelanto };
+  a.onfinish = () => { if (mov && mov.a === a) { mov = null; asentar(n); } };
+};
+const irA = n => deslizar(n, frenar(), true);
+// termina de golpe lo que iba haciendo (al irte a Buscar o si cambia el ancho)
+const acabar = () => {
+  let n = pagina;
+  if (mov) { n = mov.n; frenar(); }
+  else if (toque && arrastre) n = PESTANAS[Math.max(0, Math.min(PESTANAS.length - 1, Math.round(-x / toque.w)))];
+  if (toque) { toque = null; arrastre = false; pager.classList.remove('arr'); }
+  poner(-PESTANAS.indexOf(n) * ancho());
+  asentar(n);
+};
+
+// con el dedo: la página va pegada al dedo y, al soltar, sigue con su misma velocidad
+const resistir = (r, w) => { const lo = -(PESTANAS.length - 1) * w; return r > 0 ? r / 3 : r < lo ? lo + (r - lo) / 3 : r; }; // en las orillas se resiste
+const sinResistir = (p, w) => { const lo = -(PESTANAS.length - 1) * w; return p > 0 ? p * 3 : p < lo ? lo + (p - lo) * 3 : p; };
+// velocidad del dedo al soltar (px por ms), con lo que recorrió en sus últimos 80 ms
+const velocidad = (hist, fin) => {
+  const [tu, xu] = hist[hist.length - 1];
+  if (fin - tu > 40) return 0; // se detuvo antes de soltar
+  let n = 0, st = 0, sx = 0, stt = 0, stx = 0;
+  for (const [ti, xi] of hist) {
+    const a = ti - tu, b = xi - xu;
+    if (a < -80) continue;
+    n++; st += a; sx += b; stt += a * a; stx += a * b;
+  }
+  const den = n * stt - st * st;
+  return n > 1 && den > 1e-9 ? (n * stx - st * sx) / den : 0;
+};
+pager.addEventListener('pointerdown', e => {
+  if (toque) return; // un dedo a la vez
+  tragarHasta = 0;
+  if (e.pointerType === 'mouse') return;
+  tragar = !!mov; // si la página iba en camino, ese toque no abre nada
+  arrastre = false;
+  toque = { id: e.pointerId, xi: e.clientX, x0: e.clientX, y0: e.clientY, w: ancho(), hist: [[e.timeStamp, e.clientX]] };
+});
+pager.addEventListener('pointermove', e => {
+  const t = toque;
+  if (!t || e.pointerId !== t.id) return;
+  const juntos = e.getCoalescedEvents ? e.getCoalescedEvents() : [];
+  for (const c of juntos.length ? juntos : [e]) t.hist.push([c.timeStamp, c.clientX]);
+  if (t.hist.length > 64) t.hist.splice(0, t.hist.length - 64);
+  if (!arrastre) {
+    const dx = e.clientX - t.x0, dy = e.clientY - t.y0, holgura = mov ? 3 : 8; // si va en camino, la agarras al instante
+    if (Math.abs(dx) < holgura || Math.abs(dx) <= Math.abs(dy)) return;
+    arrastre = tragar = true;
+    frenar(); // la agarras justo donde va
+    t.x0 += Math.sign(dx) * holgura; // sin brinco: arranca desde donde está
+    t.r0 = sinResistir(x, t.w);
+    pager.classList.add('arr');
+    try { pager.setPointerCapture(e.pointerId); } catch (err) {}
+    abrirAlto();
+    vecinas();
+  }
+  poner(resistir(t.r0 + e.clientX - t.x0, t.w));
+  marcar(PESTANAS[Math.max(0, Math.min(PESTANAS.length - 1, Math.round(-x / t.w)))]);
+});
+const soltar = e => {
+  const t = toque;
+  if (!t || e.pointerId !== t.id) return;
+  toque = null;
+  if (tragar) tragarHasta = performance.now() + 400;
+  if (!arrastre) return; // solo tocaste o te fuiste para abajo: si iba en camino, sigue igual
+  arrastre = false;
+  pager.classList.remove('arr');
+  const max = PESTANAS.length - 1, q = -x / t.w, v = velocidad(t.hist, e.timeStamp), recorrido = t.hist[t.hist.length - 1][1] - t.xi;
+  // un deslizamiento rápido pasa a la página hacia donde iba el dedo; si no, gana la que más se ve
+  let j = Math.abs(v) > 0.25 && Math.abs(recorrido) > 12 ? (v < 0 ? Math.ceil(q - 0.005) : Math.floor(q + 0.005)) : Math.round(q);
+  j = Math.max(0, Math.min(max, j));
+  deslizar(PESTANAS[j], x > 0 || x < -max * t.w ? v / 3 : v, false);
+};
+pager.addEventListener('pointerup', soltar);
+pager.addEventListener('pointercancel', soltar);
+// después de arrastrar (o si la página iba en camino), que no se abra un video sin querer
+pager.addEventListener('click', e => { if (performance.now() < tragarHasta) { e.preventDefault(); e.stopPropagation(); tragarHasta = 0; } }, true);
+const roPaginas = new ResizeObserver(() => {
+  if (pager.hidden) return;
+  if (arrastre || mov) abrirAlto(); else ajustarAlto();
+  vecinas();
+});
+paginas.forEach(p => roPaginas.observe(p));
+let anchoVisto = ancho();
+// si cambia el ancho, termina de llegar; si solo cambia el alto (la barra del navegador), se reacomodan las de al lado
+addEventListener('resize', () => {
+  if (pager.hidden) return;
+  const w = ancho();
+  if (w !== anchoVisto) { anchoVisto = w; acabar(); }
+  else { if (!arrastre && !mov) ajustarAlto(); vecinas(); }
 });
 
-/* ---------- lista de niveles ---------- */
-const SUBIR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-const BAJAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-const pintarNiveles = () => {
-  const q = norm($('#filtro').value.trim());
-  const vis = niveles.map((n, i) => ({ n, i })).filter(({ n }) => !q || norm([n.nombre, n.verificador, ...n.creadores].join(' ')).includes(q));
-  $('#nivs').innerHTML = vis.map(({ n, i }) => {
-    const recs = n.registros.length;
-    return `<li class="niv">
-  <button class="nivb" type="button" data-editar="${i}"><span class="nt"><span class="k">#${i + 1}</span>${esc(n.nombre)}</span><span class="nm">✓ ${esc(n.verificador)} · ${recs} ${recs === 1 ? 'récord' : 'récords'}${n.video ? '' : ' · sin video'}</span></button>
-  <span class="mov"><button class="ib" type="button" data-mover="${i}" data-d="-1" aria-label="Subir ${esc(n.nombre)}"${i === 0 ? ' disabled' : ''}>${SUBIR}</button><button class="ib" type="button" data-mover="${i}" data-d="1" aria-label="Bajar ${esc(n.nombre)}"${i === niveles.length - 1 ? ' disabled' : ''}>${BAJAR}</button></span>
-</li>`;
-  }).join('');
-  const v = $('#vacio');
-  v.hidden = vis.length > 0;
-  v.textContent = niveles.length ? `Ningún nivel coincide con «${$('#filtro').value.trim()}».` : 'Todavía no hay niveles. Toca "+ Agregar" para poner el primero.';
-  // nombres que ya existen, para sugerirlos al escribir (y evitar el mismo jugador escrito distinto)
-  const nombres = new Set();
-  for (const n of niveles) { if (n.verificador) nombres.add(n.verificador); for (const r of n.registros) nombres.add(r.jugador); }
-  $('#nombres').innerHTML = [...nombres].sort((a, b) => a.localeCompare(b, 'es')).map(x => `<option value="${esc(x)}">`).join('');
+const ruta = () => {
+  const h = decodeURIComponent(location.hash.slice(1));
+  const v = PESTANAS.includes(h) || PANTALLAS.includes(h) ? h : 'lista';
+  if (v === actual) return;
+  const pestana = PESTANAS.includes(v), antes = actual, veniaDePestana = PESTANAS.includes(antes);
+  if (veniaDePestana && !pestana) { acabar(); yMain = scrollY; }
+  $('#top').hidden = pager.hidden = !pestana;
+  PANTALLAS.forEach(n => { $(`[data-v="${n}"]`).hidden = n !== v; });
+  actual = v;
+  if (pestana) {
+    ultima = v;
+    if (veniaDePestana) return irA(v); // tocaste otra píldora: se desliza hasta allá
+    // al abrir la página o al volver de Buscar: queda tal como la dejaste
+    const previa = pagina;
+    pagina = v;
+    poner(-PESTANAS.indexOf(v) * ancho());
+    marcar(v);
+    ajustarAlto();
+    if (antes || restaurar) {
+      const volver = () => saltar(v === previa ? yMain : destino(v, yMain));
+      if (datosListos) volver(); else alListo = volver; // al recargar, espera a que llegue la lista
+    }
+    vecinas();
+  } else {
+    desdeDentro = !!antes;
+    if (v === 'buscar') pintarBusqueda();
+    saltar(0);
+  }
+  restaurar = false;
 };
-const pintarBarra = () => {
-  const hay = sucio() && !$('#pEditor').hidden;
-  $('#gbar').hidden = !hay;
-  const k = Math.max(1, cambios.length);
-  $('#gTxt').innerHTML = ocupado ? '<b>Guardando…</b>' : `<b>${k} ${k === 1 ? 'cambio' : 'cambios'}</b> sin guardar`;
-  $('#gOk').disabled = $('#gDesc').disabled = ocupado;
-};
-const pintar = () => { pintarNiveles(); pintarBarra(); };
 
-$('#filtro').addEventListener('input', pintarNiveles);
-$('#nivs').addEventListener('click', e => {
-  const m = e.target.closest('[data-mover]');
-  if (m) {
-    const i = Number(m.dataset.mover), j = i + Number(m.dataset.d);
-    if (j < 0 || j >= niveles.length) return;
-    [niveles[i], niveles[j]] = [niveles[j], niveles[i]];
-    anotar(`Mover «${niveles[j].nombre}» al #${j + 1}`, niveles[j]);
-    // que el botón siga bajo el dedo para poder seguir moviéndolo
-    const sig = $(`#nivs [data-mover="${j}"][data-d="${m.dataset.d}"]`) || $(`#nivs [data-mover="${j}"]`);
-    if (sig) sig.focus({ preventScroll: true });
+q0.addEventListener('input', pintarBusqueda);
+addEventListener('hashchange', ruta);
+document.addEventListener('click', e => {
+  // si la página iba en camino a otra y tocas la píldora de la que estabas, se regresa
+  const pildora = e.target.closest('.nav a');
+  if (pildora && mov && pildora.getAttribute('href') === '#' + actual && mov.n !== actual) { e.preventDefault(); irA(actual); return; }
+  if (e.target.closest('[data-volver]')) {
+    if (desdeDentro) history.back(); else location.replace('#' + ultima);
     return;
   }
-  const ed = e.target.closest('[data-editar]');
-  if (ed) abrirForm(Number(ed.dataset.editar));
-});
-$('#bNuevo').addEventListener('click', () => abrirForm(-1));
-document.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => irA(b.dataset.tab)));
-
-/* ---------- formulario de un nivel ---------- */
-let editando = -1, recs = [];
-const pintarRecs = () => {
-  $('#fRecs').innerHTML = recs.map((r, k) => `<li class="rec">
-  <input class="inp nombre" data-k="${k}" data-c="jugador" value="${esc(r.jugador)}" placeholder="Jugador" list="nombres" autocomplete="off" aria-label="Jugador del récord ${k + 1}">
-  <span class="pct"><input class="inp" data-k="${k}" data-c="progreso" value="${esc(r.progreso)}" type="number" inputmode="numeric" min="0" max="100" step="1" aria-label="Progreso del récord ${k + 1}"><b>%</b></span>
-  <button class="ib" type="button" data-quitar="${k}" aria-label="Quitar récord ${k + 1}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-</li>`).join('');
-};
-const mini = () => {
-  const id = idVideo($('#fVideo').value), m = $('#fMini');
-  m.hidden = !id;
-  if (id) m.querySelector('img').src = `https://i.ytimg.com/vi/${encodeURIComponent(id)}/mqdefault.jpg`;
-};
-const errorForm = (txt, campo) => {
-  const e = $('#eForm');
-  e.textContent = txt || ''; e.hidden = !txt;
-  document.querySelectorAll('#fNivel .mal').forEach(x => x.classList.remove('mal'));
-  if (campo) { campo.classList.add('mal'); campo.focus(); }
-};
-const abrirForm = i => {
-  editando = i;
-  const n = i >= 0 ? niveles[i] : null, max = n ? niveles.length : niveles.length + 1;
-  $('#fTit').textContent = n ? 'Editar nivel' : 'Nuevo nivel';
-  $('#fNombre').value = n ? n.nombre : '';
-  $('#fVer').value = n ? n.verificador : '';
-  $('#fVideo').value = n ? n.video : '';
-  $('#fPos').value = n ? i + 1 : max;
-  $('#fPos').max = max;
-  $('#fPosAyuda').textContent = `Del 1 al ${max}. El #1 es el más difícil; los demás se recorren solos.`;
-  $('#fCre').value = n ? n.creadores.join(', ') : '';
-  $('#fReq').value = n && n.requisito ? n.requisito : '';
-  recs = n ? n.registros.filter(r => r.jugador !== n.verificador).map(r => ({ ...r })) : [];
-  pintarRecs(); mini(); errorForm('');
-  $('#fBorrar').hidden = !n;
-  mostrar('form');
-  try { history.pushState({ form: true }, ''); } catch (e) {}
-  scrollTo(0, 0);
-  if (!n) $('#fNombre').focus();
-};
-const cerrarForm = () => { mostrar('editor'); pintar(); };
-const salirForm = () => { if (history.state && history.state.form) history.back(); else cerrarForm(); };
-addEventListener('popstate', () => { if (!$('#pForm').hidden) cerrarForm(); });
-
-$('#fVideo').addEventListener('input', mini);
-$('#fRecs').addEventListener('input', e => {
-  const x = e.target.closest('[data-k]');
-  if (x) recs[Number(x.dataset.k)][x.dataset.c] = x.value;
-});
-$('#fRecs').addEventListener('click', e => {
-  const q = e.target.closest('[data-quitar]');
-  if (!q) return;
-  recs.splice(Number(q.dataset.quitar), 1);
-  pintarRecs();
-});
-$('#fAddRec').addEventListener('click', () => {
-  recs.push({ jugador: '', progreso: 100 });
-  pintarRecs();
-  $(`#fRecs [data-k="${recs.length - 1}"][data-c="jugador"]`).focus();
-});
-$('#fAtras').addEventListener('click', salirForm);
-$('#fCancelar').addEventListener('click', salirForm);
-$('#fBorrar').addEventListener('click', async () => {
-  const n = niveles[editando];
-  if (!n) return;
-  const v = await preguntar(`¿Quitar «${n.nombre}» de la lista? Los niveles de abajo suben un lugar.`, [{ t: 'Cancelar' }, { t: 'Quitar', tipo: 'pri', v: true }]);
-  if (!v) return;
-  niveles.splice(editando, 1);
-  anotar(`Quitar «${n.nombre}»`);
-  salirForm();
-});
-$('#fNivel').addEventListener('submit', e => {
-  e.preventDefault();
-  const fNombre = $('#fNombre'), fVer = $('#fVer'), fVideo = $('#fVideo'), fPos = $('#fPos'), fReq = $('#fReq');
-  const nombre = fNombre.value.trim(), ver = fVer.value.trim(), textoVideo = fVideo.value.trim(), id = idVideo(textoVideo);
-  const max = editando >= 0 ? niveles.length : niveles.length + 1, pos = Number(fPos.value);
-  const req = fReq.value.trim() === '' ? null : Number(fReq.value);
-  if (!nombre) return errorForm('Escribe el nombre del nivel.', fNombre);
-  if (!ver) return errorForm('Escribe quién lo verificó.', fVer);
-  if (textoVideo && !id) return errorForm('Ese link no parece de un video de YouTube.', fVideo);
-  if (!Number.isInteger(pos) || pos < 1 || pos > max) return errorForm(`La posición va del 1 al ${max}.`, fPos);
-  if (req !== null && !(Number.isInteger(req) && req >= 1 && req <= 99)) return errorForm('El requisito va del 1 al 99%.', fReq);
-  const vistos = new Set([norm(ver)]), lista = [];
-  for (let k = 0; k < recs.length; k++) {
-    const jug = String(recs[k].jugador).trim(), p = Number(recs[k].progreso);
-    const campoJ = $(`#fRecs [data-k="${k}"][data-c="jugador"]`), campoP = $(`#fRecs [data-k="${k}"][data-c="progreso"]`);
-    if (!jug) return errorForm('Falta el nombre del jugador en un récord.', campoJ);
-    if (!Number.isInteger(p) || p < 0 || p > 100) return errorForm('El progreso va de 0 a 100.', campoP);
-    if (vistos.has(norm(jug))) return errorForm(norm(jug) === norm(ver) ? `${jug} es el verificador: ya cuenta con 100%.` : `${jug} aparece dos veces en los récords.`, campoJ);
-    vistos.add(norm(jug));
-    lista.push({ ...recs[k], jugador: jug, progreso: p });
+  // si abres Buscar mientras la página se desliza, primero termina de llegar (para volver a ella)
+  if ((mov || toque) && e.target.closest('a[href="#buscar"]')) acabar();
+  // la lupa abre la búsqueda y deja el teclado listo para escribir
+  if (e.target.closest('a[href="#buscar"]')) {
+    e.preventDefault();
+    if (location.hash !== '#buscar') location.hash = 'buscar';
+    ruta();
+    q0.focus();
   }
-  const antes = editando >= 0 ? niveles[editando] : null;
-  const recVer = antes && antes.registros.find(r => r.jugador === antes.verificador);
-  const nuevo = {
-    ...(antes || {}),
-    nombre, verificador: ver,
-    video: id ? `https://youtu.be/${id}` : '',
-    creadores: $('#fCre').value.split(',').map(c => c.trim()).filter(Boolean),
-    publicador: antes ? antes.publicador : '',
-    requisito: req,
-    registros: [{ ...(recVer || {}), jugador: ver, progreso: 100 }, ...lista],
+  // el icono de tres rayas abre o cierra el panel de ajustes
+  if (e.target.closest('#btnAjustes')) { if (abierto) cerrar(); else abrir(); }
+});
+// con teclado, las flechas izquierda y derecha cambian de página (con el panel abierto, no)
+document.addEventListener('keydown', e => {
+  if (abierto || pager.hidden || e.target.closest('input, textarea') || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return;
+  const n = PESTANAS[PESTANAS.indexOf(mov ? mov.n : pagina) + (e.key === 'ArrowRight' ? 1 : -1)];
+  if (n) location.hash = n;
+});
+
+/* ---------- barra de arriba que reaparece al subir (como en Tidal) ---------- */
+const cab = $('#cab');
+let off = 0, ultY = scrollY, alto = cab.offsetHeight, tSoltar;
+const mover = anim => { cab.classList.toggle('anim', anim); cab.style.transform = off ? `translateY(${off}px)` : ''; };
+// al soltar el dedo a medio camino, la barra termina de mostrarse o de esconderse
+const alSoltar = () => {
+  if (off === 0 || off === -alto || scrollY < alto) return;
+  off = off > -alto / 2 ? 0 : -alto;
+  mover(true);
+  vecinas(); // la página de al lado se acomoda a donde quedó la barra
+};
+addEventListener('scroll', () => {
+  const y = Math.max(0, scrollY);
+  if (ignorar) { ignorar = false; ultY = y; vecinas(); return; } // saltos que hace la página, no tu dedo
+  alListo = null;
+  if (abierto) cerrar(); // si la página se mueve (rueda del mouse o arrastrando la barra), el panel se cierra
+  off = Math.min(0, Math.max(-alto, off - (y - ultY)));
+  if (y < alto) off = Math.max(off, -y); // hasta arriba, va pegada al contenido
+  ultY = y;
+  mover(false);
+  clearTimeout(tSoltar);
+  tSoltar = setTimeout(alSoltar, 150);
+  vecinas();
+}, { passive: true });
+addEventListener('resize', () => { alto = cab.offsetHeight; });
+
+/* ---------- panel de ajustes (sale desde la derecha, como la barra lateral de Samsung) ----------
+   Se abre y se cierra con el icono de tres rayas, que nunca queda tapado. También se cierra tocando
+   fuera de él, deslizándolo hacia la derecha, con la tecla Esc o con el botón Atrás del celular.
+   El fondo se oscurece poquito, y se aclara junto con el panel (también mientras lo arrastras). */
+const panel = $('#panel'), velo = $('#velo'), btnAjustes = $('#btnAjustes');
+let abierto = false, enHistoria = false, atrasPropios = 0, px = 0, F = 360, animP = null, animV = null, toqueP = null, tragarPanelHasta = 0, tragarFueraHasta = 0;
+// lo oscuro del fondo va según qué tanto se ve el panel: 1 abierto, 0 escondido
+const sombraP = v => Math.max(0, Math.min(1, 1 - v / F));
+const ponerP = v => { px = v; panel.style.transform = v ? `translate3d(${v}px,0,0)` : ''; velo.style.opacity = sombraP(v); };
+// dónde va el panel ahorita, aunque esté a medio animar
+const aquiP = () => { if (!animP) return px; const t = getComputedStyle(panel).transform; return t && t !== 'none' ? new DOMMatrixReadOnly(t).m41 : 0; };
+// lo detiene justo donde va
+const pararP = () => {
+  const aqui = aquiP();
+  if (animP) { animP.onfinish = null; animP.cancel(); animP = null; }
+  if (animV) { animV.cancel(); animV = null; }
+  return aqui;
+};
+// cuánto hay que moverlo para que quede escondido del todo a la derecha (con todo y sombra)
+const fueraP = () => F;
+const moverP = (meta, T, easing, alFinal) => {
+  const desde = pararP();
+  ponerP(meta);
+  if (quieto.matches || Math.abs(meta - desde) < 1) { if (alFinal) alFinal(); return; }
+  const tiempo = { duration: T, easing };
+  const a = animP = panel.animate([{ transform: `translate3d(${desde}px,0,0)` }, { transform: `translate3d(${meta}px,0,0)` }], tiempo);
+  animV = velo.animate([{ opacity: sombraP(desde) }, { opacity: sombraP(meta) }], tiempo);
+  a.onfinish = () => { if (animP === a) { animP = animV = null; if (alFinal) alFinal(); } };
+};
+// sale con la velocidad que traía el dedo (px por ms) y va frenando hasta quedar quieto
+const curvaP = (D, v, tope) => {
+  const T = v > 0.05 ? Math.max(120, Math.min(tope, 2.2 * D / v)) : tope;
+  const s = Math.max(0, Math.min(3, v * T / Math.max(1, D)));
+  return [T, `cubic-bezier(0.3333,${(s / 3).toFixed(4)},0.6667,1)`];
+};
+// queda alineado con el icono de tres rayas y debajo de la barra de arriba
+const acomodarP = () => {
+  const b = btnAjustes.getBoundingClientRect();
+  const derecha = Math.max(8, Math.round(document.documentElement.clientWidth - b.right));
+  panel.style.right = derecha + 'px';
+  F = panel.offsetWidth + derecha + 40;
+  panel.classList.toggle('desborda', panel.scrollHeight > panel.clientHeight + 1);
+};
+const abrir = () => {
+  if (abierto || pager.hidden) return;
+  abierto = true;
+  btnAjustes.setAttribute('aria-expanded', 'true');
+  off = 0; mover(true); // la barra de arriba se queda a la vista mientras el panel está abierto
+  velo.classList.remove('suelto');
+  velo.hidden = panel.hidden = false;
+  acomodarP();
+  if (!animP) ponerP(fueraP());
+  moverP(0, 340, 'cubic-bezier(.16,1,.3,1)');
+  panel.focus({ preventScroll: true });
+  try { history.pushState({ panelAjustes: true }, ''); enHistoria = true; } catch (e) {}
+};
+// v: velocidad del dedo si lo cerraste deslizándolo; desdeHistoria: si lo cerró el botón Atrás
+const cerrar = ({ v = 0, desdeHistoria = false } = {}) => {
+  if (!abierto) return;
+  abierto = false;
+  btnAjustes.setAttribute('aria-expanded', 'false');
+  velo.classList.add('suelto'); // el fondo se va aclarando, pero ya se puede tocar lo de abajo
+  const [T, easing] = v > 0.05 ? curvaP(Math.max(1, fueraP() - aquiP()), v, 260) : [220, 'cubic-bezier(.3,0,.8,.15)'];
+  moverP(fueraP(), T, easing, () => { panel.hidden = velo.hidden = true; panel.classList.remove('desborda'); });
+  if (panel.contains(document.activeElement)) btnAjustes.focus({ preventScroll: true });
+  if (enHistoria) { enHistoria = false; if (!desdeHistoria) { atrasPropios++; history.back(); } }
+};
+addEventListener('popstate', () => {
+  if (atrasPropios) { atrasPropios--; return; } // el Atrás que hizo la página al cerrarlo
+  if (abierto) cerrar({ desdeHistoria: true });
+});
+addEventListener('resize', () => { if (abierto) acomodarP(); });
+
+// tocar fuera del panel lo cierra, sin que ese mismo toque abra lo que está debajo
+velo.addEventListener('pointerdown', () => {
+  let hecho = false;
+  const fin = () => {
+    if (hecho) return;
+    hecho = true;
+    tragarFueraHasta = performance.now() + 350;
+    removeEventListener('pointerup', fin, true);
+    removeEventListener('pointercancel', fin, true);
   };
-  const antesTexto = antes ? JSON.stringify(paraGuardar(antes)) : '';
-  if (editando >= 0) niveles.splice(editando, 1);
-  niveles.splice(pos - 1, 0, nuevo);
-  if (!antes) anotar(`Agregar «${nombre}» en el #${pos}`);
-  else if (antesTexto !== JSON.stringify(paraGuardar(nuevo)) || pos !== editando + 1) anotar(`Editar «${nombre}»${pos !== editando + 1 ? ` y moverlo al #${pos}` : ''}`);
-  salirForm();
+  tragarFueraHasta = Infinity;
+  addEventListener('pointerup', fin, true);
+  addEventListener('pointercancel', fin, true);
+  setTimeout(fin, 3000);
+  cerrar();
 });
+document.addEventListener('click', e => {
+  if (e.target.closest('#panel')) return;
+  // el toque que lo cerró no cuenta como clic (ni siquiera sobre el icono, que lo volvería a abrir)
+  if (performance.now() < tragarFueraHasta) { e.preventDefault(); e.stopPropagation(); tragarFueraHasta = 0; return; }
+  // con el panel abierto, cualquier otro clic (por ejemplo, con el teclado) solo lo cierra
+  if (abierto && !e.target.closest('#btnAjustes')) { e.preventDefault(); e.stopPropagation(); cerrar(); }
+}, true);
 
-/* ---------- guardar en GitHub ---------- */
-const shaActual = async () => {
-  try { return (await api(`/repos/${cfg.repo}/contents/${ARCHIVO}`)).sha; }
-  catch (e) { if (e.status === 404) return null; throw e; }
-};
-const guardar = async (encima = false) => {
-  if (ocupado || !sucio()) return;
-  ocupado = true; pintarBarra();
-  let conflicto = false;
-  try {
-    const cuerpo = { message: mensaje(), content: aBase64(textoLista()) };
-    if (cfg.apodo) cuerpo.author = cuerpo.committer = { name: cfg.apodo, email: 'editor@demonlist.invalid' };
-    const usar = encima ? await shaActual() : sha;
-    if (usar) cuerpo.sha = usar;
-    const r = await api(`/repos/${cfg.repo}/contents/${ARCHIVO}`, { method: 'PUT', body: JSON.stringify(cuerpo) });
-    sha = r.content.sha; original = textoLista(); cambios = [];
-    avisar('Guardado. La lista se actualiza en más o menos un minuto.');
-  } catch (e) {
-    if (e.status === 409 || (e.status === 422 && /sha|match/i.test(e.message))) conflicto = true;
-    else if (e.status === 401) { ocupado = false; return pedirClave(explicar(e)); }
-    else avisar(explicar(e));
-  } finally {
-    ocupado = false; pintar();
-  }
-  if (!conflicto) return;
-  const v = await preguntar('Alguien más guardó la lista mientras editabas. ¿Qué hago con tus cambios?', [
-    { t: 'Ver la versión nueva', v: 'nueva' },
-    { t: 'Guardar la mía encima', tipo: 'pri', v: 'encima' },
-  ]);
-  if (v === 'encima') return guardar(true);
-  if (v === 'nueva') {
-    try { await cargar(); avisar('Cargué la versión nueva. Tus cambios se descartaron.'); } catch (e) { avisar(explicar(e)); }
-  }
-};
-$('#gOk').addEventListener('click', () => guardar());
-$('#gDesc').addEventListener('click', async () => {
-  const v = await preguntar('¿Descartar los cambios que no has guardado?', [{ t: 'Cancelar' }, { t: 'Descartar', tipo: 'pri', v: true }]);
-  if (!v) return;
-  usarArchivo(original, sha);
-  pintar();
+// deslizarlo hacia la derecha lo cierra; si lo sueltas antes de tiempo, regresa a su lugar
+panel.addEventListener('pointerdown', e => {
+  if (e.pointerType === 'mouse' || !abierto || toqueP) return;
+  toqueP = { id: e.pointerId, x0: e.clientX, y0: e.clientY, arr: false, hist: [[e.timeStamp, e.clientX]] };
 });
-addEventListener('beforeunload', e => { if (sucio()) { e.preventDefault(); e.returnValue = ''; } });
-
-/* ---------- historial ---------- */
-const pintarHistorial = async () => {
-  const h = $('#hist');
-  h.innerHTML = '<li class="cargando">Cargando…</li>';
-  try {
-    const lista = await api(`/repos/${cfg.repo}/commits?path=${encodeURIComponent(ARCHIVO)}&per_page=30`);
-    h.innerHTML = lista.length ? lista.map((c, i) => {
-      const quien = c.author && c.author.login ? '@' + c.author.login : (c.commit.author && c.commit.author.name) || 'alguien';
-      const fecha = c.commit.author ? c.commit.author.date : c.commit.committer.date;
-      return `<li class="hi"><div><b>${esc(c.commit.message.split('\n')[0])}</b><span>${esc(quien)} · ${esc(cuando(fecha))}</span></div>${i ? `<button class="btn" type="button" data-version="${esc(c.sha)}" data-etq="${esc(`de ${quien} del ${fechaCorta(fecha)}`)}">Usar esta</button>` : '<span class="actual">Actual</span>'}</li>`;
-    }).join('') : '<li class="cargando">Todavía no hay cambios guardados.</li>';
-  } catch (e) {
-    h.innerHTML = `<li class="cargando">${esc(explicar(e))}</li>`;
+panel.addEventListener('pointermove', e => {
+  const t = toqueP;
+  if (!t || e.pointerId !== t.id) return;
+  const juntos = e.getCoalescedEvents ? e.getCoalescedEvents() : [];
+  for (const c of juntos.length ? juntos : [e]) t.hist.push([c.timeStamp, c.clientX]);
+  if (t.hist.length > 64) t.hist.splice(0, t.hist.length - 64);
+  if (!t.arr) {
+    const dx = e.clientX - t.x0, dy = e.clientY - t.y0;
+    if (Math.abs(dx) < 8 || Math.abs(dx) <= Math.abs(dy)) return;
+    t.arr = true;
+    const aqui = pararP(); // si iba a medio abrir, lo agarras justo donde va
+    t.r0 = aqui >= 0 ? aqui : aqui * 4;
+    t.x0 = e.clientX; // sin brinco: arranca desde donde está
+    try { panel.setPointerCapture(e.pointerId); } catch (err) {}
   }
-};
-$('#hist').addEventListener('click', async e => {
-  const b = e.target.closest('[data-version]');
-  if (!b) return;
-  if (sucio() && !(await preguntar('Tienes cambios sin guardar. Si cargas esa versión, se pierden. ¿Seguir?', [{ t: 'Cancelar' }, { t: 'Cargarla', tipo: 'pri', v: true }]))) return;
-  b.disabled = true;
-  try {
-    const d = await api(`/repos/${cfg.repo}/contents/${ARCHIVO}?ref=${encodeURIComponent(b.dataset.version)}`);
-    const datos = JSON.parse(deBase64(d.content));
-    niveles = normalizar(Array.isArray(datos) ? datos : datos.niveles);
-    cambios = [];
-    anotar(`Volver a la versión ${b.dataset.etq}`);
-    irA('niveles');
-    avisar(sucio() ? 'Cargué esa versión. Revísala y toca Guardar para publicarla.' : 'Esa versión es igual a la actual.');
-  } catch (err) { avisar(explicar(err)); }
-  b.disabled = false;
+  const r = t.r0 + e.clientX - t.x0;
+  ponerP(r >= 0 ? r : r / 4); // hacia la izquierda se resiste
 });
+const soltarP = e => {
+  const t = toqueP;
+  if (!t || e.pointerId !== t.id) return;
+  toqueP = null;
+  if (!t.arr || !abierto) return;
+  tragarPanelHasta = performance.now() + 400; // que arrastrarlo no cambie un ajuste sin querer
+  const v = velocidad(t.hist, e.timeStamp);
+  if (v > 0.3 || (px > panel.offsetWidth * 0.35 && v > -0.2)) cerrar({ v: Math.max(0, v) });
+  else { const [T, easing] = curvaP(Math.abs(px), Math.max(0, -v * Math.sign(px)), 300); moverP(0, T, easing); }
+};
+panel.addEventListener('pointerup', soltarP);
+panel.addEventListener('pointercancel', soltarP);
+panel.addEventListener('click', e => { if (performance.now() < tragarPanelHasta) { e.preventDefault(); e.stopPropagation(); tragarPanelHasta = 0; } }, true);
 
-/* ---------- entrar y salir ---------- */
-// borrar: si la clave ya no sirve; si solo falló la conexión, se queda para reintentar
-const pedirClave = (msg, borrar = true) => {
-  if (borrar) { cfg.token = ''; guardarCfg(); }
-  yo = '';
-  $('#repo').value = cfg.repo; $('#token').value = cfg.token || ''; $('#apodo').value = cfg.apodo || '';
-  const e = $('#eEntrar'); e.textContent = msg || ''; e.hidden = !msg;
-  mostrar('entrar');
-};
-const entrar = async () => {
-  const info = await api(`/repos/${cfg.repo}`);
-  if (!info.permissions || !info.permissions.push) { const x = new Error('sin permiso'); x.status = 'push'; throw x; }
-  yo = (await api('/user')).login;
-  // si se le venció la clave a media edición, al volver a entrar sigue con lo que no había guardado
-  if (repoCargado === cfg.repo && sucio()) pintar();
-  else { await cargar(); repoCargado = cfg.repo; }
-  mostrar('editor'); irA(tab);
-};
-const motivo = x => x.status === 'push' ? 'Tu cuenta puede ver el repositorio, pero no guardar en él. Pídele al dueño que te agregue como colaborador.'
-  : x.status === 401 ? 'Esa clave no funciona. Revisa que la copiaste completa (o que no haya vencido).'
-  : x instanceof SyntaxError ? 'lista.json no tiene un formato válido. Revísalo en GitHub o vuelve a una versión anterior desde ahí.'
-  : explicar(x);
-$('#fEntrar').addEventListener('submit', async e => {
+// con teclado: Esc lo cierra y Tab se queda dando vueltas entre el panel y el icono
+document.addEventListener('keydown', e => {
+  if (!abierto) return;
+  if (e.key === 'Escape') { e.preventDefault(); cerrar(); return; }
+  if (e.key !== 'Tab') return;
+  const f = [btnAjustes, ...panel.querySelectorAll('input, button, a[href], [tabindex]:not([tabindex="-1"])')];
+  const i = f.indexOf(document.activeElement);
   e.preventDefault();
-  const repo = limpiarRepo($('#repo').value), token = $('#token').value.trim(), err = $('#eEntrar'), b = $('#bEntrar');
-  const fallo = txt => { err.textContent = txt; err.hidden = false; };
-  if (!/^[\w.-]+\/[\w.-]+$/.test(repo)) return fallo('Escribe el repositorio como usuario/repositorio.');
-  if (!token) return fallo('Pega tu clave de GitHub.');
-  err.hidden = true; b.disabled = true; b.textContent = 'Entrando…';
-  cfg = { repo, token, apodo: $('#apodo').value.trim().slice(0, 40) };
-  try {
-    await entrar();
-    guardarCfg();
-  } catch (x) {
-    cfg.token = '';
-    fallo(motivo(x));
-  }
-  b.disabled = false; b.textContent = 'Entrar';
-});
-$('#salir').addEventListener('click', async () => {
-  if (sucio() && !(await preguntar('Tienes cambios sin guardar. Si sales, se pierden. ¿Salir de todos modos?', [{ t: 'Cancelar' }, { t: 'Salir', tipo: 'pri', v: true }]))) return;
-  extra = {}; niveles = []; sha = null; original = textoLista(); cambios = []; repoCargado = '';
-  pedirClave('');
+  f[i < 0 ? (e.shiftKey ? f.length - 1 : Math.min(1, f.length - 1)) : (i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
 });
 
-/* ---------- al abrir ---------- */
-if (!cfg.repo) cfg.repo = repoDeLaPagina();
+// si la portada de YouTube no carga, se quita y queda el recuadro gris
+document.addEventListener('error', e => { if (e.target.tagName === 'IMG') e.target.remove(); }, true);
+
+/* ---------- el scroll lo acomoda la página, no el navegador ----------
+   Si no, con Atrás o Adelante el navegador movía la pantalla por su cuenta antes de cambiar de página.
+   Si el navegador recarga la página (por ejemplo, cuando el celular la cierra en segundo plano mientras
+   ves un video), sigues en la misma página y a la misma altura, como pasaría normalmente. */
+const CLAVE_SCROLL = 'demonlist-scroll';
+try { history.scrollRestoration = 'manual'; } catch (e) {}
+// si se recargó con el panel abierto, esa entrada del historial ya no tiene panel
+try { if (history.state && history.state.panelAjustes) history.replaceState(null, ''); } catch (e) {}
+try {
+  const tipo = (performance.getEntriesByType('navigation')[0] || {}).type;
+  const s = (tipo === 'reload' || tipo === 'back_forward' || document.wasDiscarded) && JSON.parse(sessionStorage.getItem(CLAVE_SCROLL) || 'null');
+  if (s && PESTANAS.includes(s.p)) {
+    pagina = ultima = s.p;
+    yMain = Math.max(0, Number(s.y) || 0);
+    restaurar = true;
+  }
+} catch (e) {}
+const recordar = () => {
+  try { sessionStorage.setItem(CLAVE_SCROLL, JSON.stringify({ p: pagina, y: pager.hidden ? yMain : scrollY })); } catch (e) {}
+};
+addEventListener('pagehide', recordar);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') recordar(); });
+
+ruta();
+
+/* ---------- lee lista.json (pidiendo siempre la versión más nueva) ---------- */
 (async () => {
-  if (!cfg.token || !cfg.repo) return pedirClave('');
-  try { await entrar(); }
-  catch (x) { pedirClave(x.status === 401 ? explicar(x) : motivo(x), x.status === 401 || x.status === 'push'); }
+  let datos = null;
+  try {
+    const r = await fetch(ARCHIVO_LISTA, { cache: 'no-cache' });
+    if (r.ok) datos = await r.json();
+  } catch (e) {}
+  try { usarDatos(datos ?? RESPALDO); } catch (e) { usarDatos(RESPALDO); }
+  datosListos = true;
+  if (alListo) { const f = alListo; alListo = null; ajustarAlto(); f(); vecinas(); }
 })();
 }
 </script>
