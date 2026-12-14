@@ -96,15 +96,6 @@ button,input,select{font:inherit;color:inherit}
 .fbar{display:flex;align-items:center;gap:6px;margin-left:-10px}
 .mini{margin-top:12px;width:min(240px,70%);aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#e8e8e8}
 .mini img{display:block;width:100%;height:100%;object-fit:cover}
-.sec{margin:30px 0 4px;font-size:20px}
-.peq{margin:0 0 6px;font-size:14px}
-.recs{list-style:none;margin:0 0 12px;padding:0}
-.rec{display:flex;align-items:center;gap:8px;margin-top:10px}
-.rec .inp{height:46px}
-.rec .nombre{flex:1}
-.pct{display:flex;align-items:center;gap:4px;flex:none}
-.pct .inp{width:76px;padding:0 10px;text-align:right}
-.pct b{font-weight:600;color:var(--mute)}
 .facc{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:30px;padding-top:18px;border-top:1px solid var(--line)}
 .facc .sp{flex:1}
 
@@ -198,12 +189,6 @@ button,input,select{font:inherit;color:inherit}
     <label class="campo"><span>Video de YouTube</span><input class="inp" id="fVideo" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://youtu.be/…"><small>Pega el link tal cual, aunque traiga ?si=… al final.</small></label>
     <div class="mini" id="fMini" hidden><img alt="Portada del video"></div>
     <label class="campo"><span>Posición</span><input class="inp corto" id="fPos" type="number" inputmode="numeric" min="1" step="1"><small id="fPosAyuda"></small></label>
-    <label class="campo"><span>Creadores <i class="op">(opcional)</i></span><input class="inp" id="fCre" autocomplete="off" placeholder="Separados por comas"><small>Sirve para encontrar el nivel por su creador en Buscar.</small></label>
-    <label class="campo"><span>Requisito para récords parciales <i class="op">(opcional)</i></span><input class="inp corto" id="fReq" type="number" inputmode="numeric" min="1" max="99" step="1" placeholder="%"><small>El % mínimo para que cuente un récord que no llegó al 100%. Sin requisito, solo cuentan los récords al 100%.</small></label>
-    <h3 class="sec">Récords</h3>
-    <p class="peq mute">El verificador ya cuenta con 100%, no hace falta agregarlo.</p>
-    <ul class="recs" id="fRecs"></ul>
-    <button class="btn" type="button" id="fAddRec">+ Agregar récord</button>
     <p class="err" id="eForm" role="alert" hidden></p>
     <div class="facc">
       <button class="btn peligro" type="button" id="fBorrar">Quitar nivel</button>
@@ -440,9 +425,8 @@ const pintarNiveles = () => {
   const q = norm($('#filtro').value.trim());
   const vis = niveles.map((n, i) => ({ n, i })).filter(({ n }) => !q || norm([n.nombre, n.verificador, ...n.creadores].join(' ')).includes(q));
   $('#nivs').innerHTML = vis.map(({ n, i }) => {
-    const recs = n.registros.length;
     return `<li class="niv">
-  <button class="nivb" type="button" data-editar="${i}"><span class="nt"><span class="k">#${i + 1}</span>${esc(n.nombre)}</span><span class="nm">✓ ${esc(n.verificador)} · ${recs} ${recs === 1 ? 'récord' : 'récords'}${n.video ? '' : ' · sin video'}</span></button>
+  <button class="nivb" type="button" data-editar="${i}"><span class="nt"><span class="k">#${i + 1}</span>${esc(n.nombre)}</span><span class="nm">✓ ${esc(n.verificador)}${n.video ? '' : ' · sin video'}</span></button>
   <span class="mov"><button class="ib" type="button" data-mover="${i}" data-d="-1" aria-label="Subir ${esc(n.nombre)}"${i === 0 ? ' disabled' : ''}>${SUBIR}</button><button class="ib" type="button" data-mover="${i}" data-d="1" aria-label="Bajar ${esc(n.nombre)}"${i === niveles.length - 1 ? ' disabled' : ''}>${BAJAR}</button></span>
 </li>`;
   }).join('');
@@ -483,14 +467,7 @@ $('#bNuevo').addEventListener('click', () => abrirForm(-1));
 document.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => irA(b.dataset.tab)));
 
 /* ---------- formulario de un nivel ---------- */
-let editando = -1, recs = [];
-const pintarRecs = () => {
-  $('#fRecs').innerHTML = recs.map((r, k) => `<li class="rec">
-  <input class="inp nombre" data-k="${k}" data-c="jugador" value="${esc(r.jugador)}" placeholder="Jugador" list="nombres" autocomplete="off" aria-label="Jugador del récord ${k + 1}">
-  <span class="pct"><input class="inp" data-k="${k}" data-c="progreso" value="${esc(r.progreso)}" type="number" inputmode="numeric" min="0" max="100" step="1" aria-label="Progreso del récord ${k + 1}"><b>%</b></span>
-  <button class="ib" type="button" data-quitar="${k}" aria-label="Quitar récord ${k + 1}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-</li>`).join('');
-};
+let editando = -1;
 const mini = () => {
   const id = idVideo($('#fVideo').value), m = $('#fMini');
   m.hidden = !id;
@@ -512,10 +489,7 @@ const abrirForm = i => {
   $('#fPos').value = n ? i + 1 : max;
   $('#fPos').max = max;
   $('#fPosAyuda').textContent = `Del 1 al ${max}. El #1 es el más difícil; los demás se recorren solos.`;
-  $('#fCre').value = n ? n.creadores.join(', ') : '';
-  $('#fReq').value = n && n.requisito ? n.requisito : '';
-  recs = n ? n.registros.filter(r => r.jugador !== n.verificador).map(r => ({ ...r })) : [];
-  pintarRecs(); mini(); errorForm('');
+  mini(); errorForm('');
   $('#fBorrar').hidden = !n;
   mostrar('form');
   try { history.pushState({ form: true }, ''); } catch (e) {}
@@ -527,21 +501,6 @@ const salirForm = () => { if (history.state && history.state.form) history.back(
 addEventListener('popstate', () => { if (!$('#pForm').hidden) cerrarForm(); });
 
 $('#fVideo').addEventListener('input', mini);
-$('#fRecs').addEventListener('input', e => {
-  const x = e.target.closest('[data-k]');
-  if (x) recs[Number(x.dataset.k)][x.dataset.c] = x.value;
-});
-$('#fRecs').addEventListener('click', e => {
-  const q = e.target.closest('[data-quitar]');
-  if (!q) return;
-  recs.splice(Number(q.dataset.quitar), 1);
-  pintarRecs();
-});
-$('#fAddRec').addEventListener('click', () => {
-  recs.push({ jugador: '', progreso: 100 });
-  pintarRecs();
-  $(`#fRecs [data-k="${recs.length - 1}"][data-c="jugador"]`).focus();
-});
 $('#fAtras').addEventListener('click', salirForm);
 $('#fCancelar').addEventListener('click', salirForm);
 $('#fBorrar').addEventListener('click', async () => {
@@ -555,35 +514,25 @@ $('#fBorrar').addEventListener('click', async () => {
 });
 $('#fNivel').addEventListener('submit', e => {
   e.preventDefault();
-  const fNombre = $('#fNombre'), fVer = $('#fVer'), fVideo = $('#fVideo'), fPos = $('#fPos'), fReq = $('#fReq');
+  const fNombre = $('#fNombre'), fVer = $('#fVer'), fVideo = $('#fVideo'), fPos = $('#fPos');
   const nombre = fNombre.value.trim(), ver = fVer.value.trim(), textoVideo = fVideo.value.trim(), id = idVideo(textoVideo);
   const max = editando >= 0 ? niveles.length : niveles.length + 1, pos = Number(fPos.value);
-  const req = fReq.value.trim() === '' ? null : Number(fReq.value);
   if (!nombre) return errorForm('Escribe el nombre del nivel.', fNombre);
   if (!ver) return errorForm('Escribe quién lo verificó.', fVer);
   if (textoVideo && !id) return errorForm('Ese link no parece de un video de YouTube.', fVideo);
   if (!Number.isInteger(pos) || pos < 1 || pos > max) return errorForm(`La posición va del 1 al ${max}.`, fPos);
-  if (req !== null && !(Number.isInteger(req) && req >= 1 && req <= 99)) return errorForm('El requisito va del 1 al 99%.', fReq);
-  const vistos = new Set([norm(ver)]), lista = [];
-  for (let k = 0; k < recs.length; k++) {
-    const jug = String(recs[k].jugador).trim(), p = Number(recs[k].progreso);
-    const campoJ = $(`#fRecs [data-k="${k}"][data-c="jugador"]`), campoP = $(`#fRecs [data-k="${k}"][data-c="progreso"]`);
-    if (!jug) return errorForm('Falta el nombre del jugador en un récord.', campoJ);
-    if (!Number.isInteger(p) || p < 0 || p > 100) return errorForm('El progreso va de 0 a 100.', campoP);
-    if (vistos.has(norm(jug))) return errorForm(norm(jug) === norm(ver) ? `${jug} es el verificador: ya cuenta con 100%.` : `${jug} aparece dos veces en los récords.`, campoJ);
-    vistos.add(norm(jug));
-    lista.push({ ...recs[k], jugador: jug, progreso: p });
-  }
   const antes = editando >= 0 ? niveles[editando] : null;
+  // El verificador se lleva los puntos del nivel (en Jugadores): queda con su 100%.
+  // Si cambió de verificador, el anterior deja de sumar este nivel. Lo demás que
+  // ya traía el nivel se queda igual.
   const recVer = antes && antes.registros.find(r => r.jugador === antes.verificador);
+  const otros = antes ? antes.registros.filter(r => norm(r.jugador) !== norm(antes.verificador) && norm(r.jugador) !== norm(ver)) : [];
   const nuevo = {
+    creadores: [], publicador: '', requisito: null,
     ...(antes || {}),
     nombre, verificador: ver,
     video: id ? `https://youtu.be/${id}` : '',
-    creadores: $('#fCre').value.split(',').map(c => c.trim()).filter(Boolean),
-    publicador: antes ? antes.publicador : '',
-    requisito: req,
-    registros: [{ ...(recVer || {}), jugador: ver, progreso: 100 }, ...lista],
+    registros: [{ ...(recVer || {}), jugador: ver, progreso: 100 }, ...otros],
   };
   const antesTexto = antes ? JSON.stringify(paraGuardar(antes)) : '';
   if (editando >= 0) niveles.splice(editando, 1);
