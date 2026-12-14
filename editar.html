@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Editar la Demon List de OtherLegacy</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<style>
+/* Editor de la demon list: mismo estilo que la lista (blanco, una sola tipografía, píldoras negras y grises) */
+:root{color-scheme:light;--bg:#fff;--ink:#000;--mute:#6b6b6b;--line:#e6e6e6;--soft:#f4f4f4;--pill:#d2d2d2;--campo:#efefef;--rojo:#c62828;--f:Archivo,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--f);overflow-x:clip}
+h1,h2,h3{font-weight:600;line-height:1.1;margin:0;letter-spacing:-.01em}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:4px}
+[hidden]{display:none!important}
+:is(a,button,summary):active{opacity:.7}
+.wrap{max-width:760px;margin-inline:auto;padding-inline:max(5vw,16px)}
+.mute{color:var(--mute)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* barra de arriba */
+.barra{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:18px;min-height:62px}
+.tt{font-size:22px;font-weight:700;line-height:1.1}
+.sub{margin:2px 0 0;font-size:13px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ico{display:flex;gap:2px;margin-right:-10px;flex:none}
+.ib{display:inline-grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:999px;background:none;color:var(--ink);cursor:pointer;text-decoration:none;flex:none}
+.ib svg{width:23px;height:23px}
+.ib:disabled{opacity:.25;cursor:default}
+
+/* botones y campos */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:44px;padding:0 18px;border:0;border-radius:999px;background:var(--pill);color:#000;font-size:15px;font-weight:600;text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn.pri{background:#000;color:#fff}
+.btn.peligro{background:none;color:var(--rojo);padding-inline:6px}
+.btn.ancho{width:100%;height:50px;font-size:16px}
+.btn:disabled{opacity:.45;cursor:default}
+.t2{font-size:clamp(28px,4vw,34px);font-weight:700;letter-spacing:-.02em}
+.pant{padding-block:26px 120px}
+.campo{display:block;margin-top:18px}
+.campo>span{display:block;margin-bottom:6px;font-size:14px;font-weight:600}
+.campo .op{font-style:normal;font-weight:500;color:var(--mute)}
+.campo small{display:block;margin-top:6px;font-size:13px;line-height:1.4;color:var(--mute)}
+.inp{display:block;width:100%;height:48px;padding:0 16px;border:2px solid transparent;border-radius:14px;background:var(--campo);font-size:16px;outline:none}
+.inp:focus{border-color:#000;background:#fff}
+.inp.mal{border-color:var(--rojo);background:#fff}
+.inp.corto{max-width:140px}
+.err{margin:14px 0 0;font-size:15px;color:var(--rojo)}
+.nota{margin:14px 0 0;font-size:13px;color:var(--mute)}
+
+/* entrar */
+#pEntrar p.intro{margin:12px 0 4px;color:var(--mute)}
+#fEntrar .btn{margin-top:22px}
+.ayuda{margin-top:30px;border-top:1px solid var(--line)}
+.ayuda summary{padding:16px 0;font-weight:600;cursor:pointer}
+.ayuda h3{margin:10px 0 6px;font-size:16px}
+.ayuda ol{margin:0 0 12px;padding-left:22px;font-size:15px}
+.ayuda li{margin:6px 0}
+.ayuda p{font-size:15px;color:var(--mute)}
+
+/* pestañas */
+.pills{display:flex;gap:13px;margin-top:22px}
+.pill{display:inline-flex;align-items:center;height:43px;padding:0 17px;border:0;border-radius:999px;background:var(--pill);color:#000;font-size:15px;font-weight:600;cursor:pointer}
+.pill[aria-current]{background:#000;color:#fff}
+
+/* niveles */
+.herr{display:flex;gap:10px;align-items:center;margin:22px 0 8px}
+.busca{flex:1;display:flex;align-items:center;gap:6px;height:48px;padding:0 14px;border-radius:999px;background:var(--campo)}
+.busca svg{width:20px;height:20px;flex:none;color:var(--mute)}
+.busca input{flex:1;height:100%;border:0;background:none;outline:none;font-size:16px}
+.busca input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
+.nivs{list-style:none;margin:0;padding:0}
+.niv{display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--line)}
+.nivb{flex:1;display:block;padding:14px 0;border:0;background:none;text-align:left;cursor:pointer}
+.nt{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere;font-size:17px;font-weight:600;line-height:1.25}
+.nt .k{margin-right:6px;color:var(--mute);font-weight:500}
+.nm{display:block;margin-top:4px;font-size:14px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mov{display:flex;flex:none}
+.vacio{margin:0;padding:28px 0;color:var(--mute);font-size:17px}
+
+/* historial */
+.hint2{margin:22px 0 6px;color:var(--mute);font-size:15px}
+.hist{list-style:none;margin:0;padding:0}
+.hi{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.hi div{flex:1}
+.hi b{display:block;font-weight:600;overflow-wrap:anywhere}
+.hi span{display:block;margin-top:2px;font-size:14px;color:var(--mute)}
+.hi .actual{flex:none;font-size:14px;font-weight:600;color:var(--mute)}
+
+/* formulario de nivel */
+.fbar{display:flex;align-items:center;gap:6px;margin-left:-10px}
+.mini{margin-top:12px;width:min(240px,70%);aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#e8e8e8}
+.mini img{display:block;width:100%;height:100%;object-fit:cover}
+.sec{margin:30px 0 4px;font-size:20px}
+.peq{margin:0 0 6px;font-size:14px}
+.recs{list-style:none;margin:0 0 12px;padding:0}
+.rec{display:flex;align-items:center;gap:8px;margin-top:10px}
+.rec .inp{height:46px}
+.rec .nombre{flex:1}
+.pct{display:flex;align-items:center;gap:4px;flex:none}
+.pct .inp{width:76px;padding:0 10px;text-align:right}
+.pct b{font-weight:600;color:var(--mute)}
+.facc{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:30px;padding-top:18px;border-top:1px solid var(--line)}
+.facc .sp{flex:1}
+
+/* barra para guardar (aparece cuando hay cambios) */
+.gbar{position:fixed;z-index:20;left:0;right:0;bottom:0;background:#fff;box-shadow:0 -8px 24px rgba(0,0,0,.08);padding:10px 0 calc(10px + env(safe-area-inset-bottom))}
+.gin{display:flex;align-items:center;gap:10px}
+.gin span{flex:1;font-size:15px;line-height:1.25;color:var(--mute)}
+.gin span b{display:block;color:var(--ink);font-weight:600}
+
+/* avisos y preguntas */
+.aviso{position:fixed;z-index:40;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);padding:12px 18px;border-radius:14px;background:#111;color:#fff;font-size:15px;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.modal{position:fixed;z-index:50;inset:0;display:grid;place-items:center;padding:20px;background:rgba(0,0,0,.13)}
+.mcaja{width:min(420px,100%);padding:22px 20px 16px;border-radius:26px;background:#fff;box-shadow:0 12px 40px rgba(0,0,0,.16)}
+.mcaja p{margin:0 0 18px;font-size:17px;line-height:1.4}
+.mbtns{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px}
+.cargando{padding:28px 0;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="wrap barra">
+  <div>
+    <h1 class="tt">Editar lista</h1>
+    <p class="sub" id="sub" hidden></p>
+  </div>
+  <div class="ico">
+    <a class="ib" id="ver" href="./" target="_blank" rel="noopener" aria-label="Ver la lista" title="Ver la lista"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <button class="ib" id="salir" type="button" aria-label="Salir" title="Salir" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 16l-4-4 4-4M6 12h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </div>
+</header>
+
+<main>
+<!-- revisando la clave guardada -->
+<p class="wrap cargando" id="pInicio">Cargando…</p>
+
+<!-- entrar con la clave de GitHub -->
+<section class="wrap pant" id="pEntrar" hidden>
+  <h2 class="t2">Entra para editar</h2>
+  <p class="intro">Los cambios se guardan en el repositorio de GitHub de la lista. Necesitas una clave de GitHub con permiso para escribir ahí.</p>
+  <form id="fEntrar" novalidate>
+    <label class="campo"><span>Repositorio</span><input class="inp" id="repo" placeholder="usuario/repositorio" autocomplete="off" autocapitalize="off" spellcheck="false"><small>La cuenta u organización de GitHub y el nombre del repositorio, como OtherLegacy/DemonList. Si abres el editor desde la página de la lista, se llena solo.</small></label>
+    <label class="campo"><span>Clave de GitHub (token)</span><input class="inp" id="token" type="password" placeholder="ghp_…" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+    <label class="campo"><span>Tu nombre en el historial <i class="op">(opcional)</i></span><input class="inp" id="apodo" maxlength="40" placeholder="Tu apodo" autocomplete="off"><small>Así aparecen tus cambios en el historial. Si lo dejas vacío, aparece tu usuario de GitHub.</small></label>
+    <p class="err" id="eEntrar" role="alert" hidden></p>
+    <button class="btn pri ancho" type="submit" id="bEntrar">Entrar</button>
+    <p class="nota">La clave se guarda solo en este dispositivo. Para borrarla de aquí, toca el botón de salir.</p>
+  </form>
+  <details class="ayuda">
+    <summary>¿Cómo saco mi clave?</summary>
+    <ol>
+      <li>Si eres ayudante, primero pídele al dueño que te invite al repositorio (en el repositorio: Settings → Collaborators and teams → Add people) y acepta la invitación.</li>
+      <li>Abre <a href="https://github.com/settings/tokens/new?scopes=public_repo&amp;description=Demon%20List" target="_blank" rel="noopener">este enlace</a> para crear una clave "classic".</li>
+      <li>Deja marcada la casilla "public_repo", elige cuándo vence y toca "Generate token".</li>
+      <li>Copia la clave y pégala aquí.</li>
+    </ol>
+    <p>Esta clave sirve igual para el dueño y para los ayudantes. Las claves "fine-grained" no funcionan para colaboradores.</p>
+    <p>Si tu clave vence o la borras en GitHub, aquí te pedirá una nueva.</p>
+  </details>
+</section>
+
+<!-- editor -->
+<section id="pEditor" hidden>
+  <nav class="wrap pills" aria-label="Secciones">
+    <button class="pill" type="button" data-tab="niveles" aria-current="page">Niveles</button>
+    <button class="pill" type="button" data-tab="historial">Historial</button>
+  </nav>
+  <div class="wrap pant" id="tNiveles" style="padding-top:0">
+    <div class="herr">
+      <label class="busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="sr">Buscar nivel</span><input id="filtro" type="search" placeholder="Buscar nivel" autocomplete="off" enterkeyhint="search"></label>
+      <button class="btn pri" type="button" id="bNuevo">+ Agregar</button>
+    </div>
+    <ol class="nivs" id="nivs"></ol>
+    <p class="vacio" id="vacio" hidden></p>
+  </div>
+  <div class="wrap pant" id="tHistorial" style="padding-top:0" hidden>
+    <p class="hint2">Cada vez que alguien guarda, queda aquí. Puedes cargar una versión anterior, revisarla y guardarla para regresar a ella.</p>
+    <ol class="hist" id="hist"></ol>
+  </div>
+</section>
+
+<!-- agregar o editar un nivel -->
+<section class="wrap pant" id="pForm" hidden>
+  <div class="fbar">
+    <button class="ib" type="button" id="fAtras" aria-label="Volver"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <h2 class="t2" id="fTit">Nuevo nivel</h2>
+  </div>
+  <form id="fNivel" novalidate>
+    <label class="campo"><span>Nombre del nivel</span><input class="inp" id="fNombre" autocomplete="off"></label>
+    <label class="campo"><span>Verificador</span><input class="inp" id="fVer" list="nombres" autocomplete="off"></label>
+    <label class="campo"><span>Video de YouTube</span><input class="inp" id="fVideo" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://youtu.be/…"><small>Pega el link tal cual, aunque traiga ?si=… al final.</small></label>
+    <div class="mini" id="fMini" hidden><img alt="Portada del video"></div>
+    <label class="campo"><span>Posición</span><input class="inp corto" id="fPos" type="number" inputmode="numeric" min="1" step="1"><small id="fPosAyuda"></small></label>
+    <label class="campo"><span>Creadores <i class="op">(opcional)</i></span><input class="inp" id="fCre" autocomplete="off" placeholder="Separados por comas"><small>Sirve para encontrar el nivel por su creador en Buscar.</small></label>
+    <label class="campo"><span>Requisito para récords parciales <i class="op">(opcional)</i></span><input class="inp corto" id="fReq" type="number" inputmode="numeric" min="1" max="99" step="1" placeholder="%"><small>El % mínimo para que cuente un récord que no llegó al 100%. Sin requisito, solo cuentan los récords al 100%.</small></label>
+    <h3 class="sec">Récords</h3>
+    <p class="peq mute">El verificador ya cuenta con 100%, no hace falta agregarlo.</p>
+    <ul class="recs" id="fRecs"></ul>
+    <button class="btn" type="button" id="fAddRec">+ Agregar récord</button>
+    <p class="err" id="eForm" role="alert" hidden></p>
+    <div class="facc">
+      <button class="btn peligro" type="button" id="fBorrar">Quitar nivel</button>
+      <span class="sp"></span>
+      <button class="btn" type="button" id="fCancelar">Cancelar</button>
+      <button class="btn pri" type="submit">Listo</button>
+    </div>
+  </form>
+</section>
+<datalist id="nombres"></datalist>
+</main>
+
+<div class="gbar" id="gbar" hidden>
+  <div class="wrap gin">
+    <span id="gTxt"></span>
+    <button class="btn" type="button" id="gDesc">Descartar</button>
+    <button class="btn pri" type="button" id="gOk">Guardar</button>
+  </div>
+</div>
+<div class="aviso" id="aviso" role="status" aria-live="polite" hidden></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTxt" hidden>
+  <div class="mcaja"><p id="mTxt"></p><div class="mbtns" id="mBtns"></div></div>
+</div>
+
+<script>
+{
+/* =====================================================================
+   EDITOR DE LA DEMON LIST
+   - Lee y guarda lista.json en el repositorio de GitHub de la lista, con la
+     clave (token) de quien edita. La lista pública (index.html) lee ese mismo
+     archivo, así que cada cambio guardado sale ahí en más o menos un minuto.
+   - Cada vez que alguien guarda queda en el historial de GitHub, con su nombre;
+     desde la pestaña Historial se puede volver a una versión anterior.
+   - La clave solo se guarda en el dispositivo de quien edita.
+   ===================================================================== */
+const ARCHIVO = 'lista.json';
+const CLAVE_CFG = 'demonlist-editor';
+const API = 'https://api.github.com';
+
+/* ---------- utilidades ---------- */
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const norm = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+// del link de YouTube (youtu.be/…, watch?v=…, shorts/…) o del ID solo, saca el ID de 11 caracteres
+const idVideo = v => {
+  const s = String(v ?? '').trim();
+  const m = s.match(/(?:youtu\.be\/|[?&]v=|\/(?:shorts|embed|live)\/)([\w-]{11})/) || s.match(/^([\w-]{11})(?:[?&#]|$)/);
+  return m ? m[1] : '';
+};
+// texto ⇄ base64 (GitHub manda y recibe el archivo así), respetando acentos y ñ
+const aBase64 = texto => {
+  const b = new TextEncoder().encode(texto);
+  let s = '';
+  for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000));
+  return btoa(s);
+};
+const deBase64 = b64 => new TextDecoder().decode(Uint8Array.from(atob(String(b64).replace(/\s/g, '')), c => c.charCodeAt(0)));
+const rtf = new Intl.RelativeTimeFormat('es-MX', { numeric: 'auto' });
+const cuando = iso => {
+  const d = new Date(iso), s = (Date.now() - d) / 1000;
+  if (s < 60) return 'hace un momento';
+  if (s < 3600) return rtf.format(-Math.round(s / 60), 'minute');
+  if (s < 86400) return rtf.format(-Math.round(s / 3600), 'hour');
+  if (s < 86400 * 7) return rtf.format(-Math.round(s / 86400), 'day');
+  return d.toLocaleDateString('es-MX', { day: 'numeric', month: 'short', year: d.getFullYear() === new Date().getFullYear() ? undefined : 'numeric' });
+};
+const fechaCorta = iso => new Date(iso).toLocaleString('es-MX', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+
+/* ---------- configuración de este dispositivo ---------- */
+let cfg = { repo: '', token: '', apodo: '' };
+try { Object.assign(cfg, JSON.parse(localStorage.getItem(CLAVE_CFG) || '{}')); } catch (e) {}
+const guardarCfg = () => { try { localStorage.setItem(CLAVE_CFG, JSON.stringify(cfg)); } catch (e) {} };
+// si el editor está en usuario.github.io/repositorio/, el repositorio sale de la dirección
+const repoDeLaPagina = () => {
+  const h = location.hostname.toLowerCase();
+  if (!h.endsWith('.github.io')) return '';
+  const usuario = h.slice(0, -'.github.io'.length), primera = location.pathname.split('/').filter(Boolean)[0] || '';
+  return !primera || /\.html?$/i.test(primera) ? `${usuario}/${usuario}.github.io` : `${usuario}/${primera}`;
+};
+// acepta usuario/repo, el link del repositorio o el que termina en .git
+const limpiarRepo = v => {
+  const s = String(v).trim().replace(/^https?:\/\/(www\.)?github\.com\//i, '').replace(/\.git$/i, '').replace(/^\/+|\/+$/g, '');
+  const p = s.split('/');
+  return p.length >= 2 ? `${p[0]}/${p[1]}` : s;
+};
+const linkLista = repo => {
+  const [u, r] = repo.split('/');
+  return !u || !r ? './' : r.toLowerCase() === `${u.toLowerCase()}.github.io` ? `https://${u}.github.io/` : `https://${u}.github.io/${r}/`;
+};
+
+/* ---------- GitHub ---------- */
+const api = async (ruta, op = {}) => {
+  const headers = { Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', Authorization: 'Bearer ' + cfg.token };
+  if (op.body) headers['Content-Type'] = 'application/json';
+  let r;
+  try { r = await fetch(API + ruta, { ...op, headers, cache: 'no-store' }); }
+  catch (e) { const x = new Error('sin conexión'); x.status = 0; throw x; }
+  let datos = null;
+  try { datos = await r.json(); } catch (e) {}
+  if (!r.ok) { const x = new Error((datos && datos.message) || r.statusText || 'error'); x.status = r.status; throw x; }
+  return datos;
+};
+const explicar = e => {
+  if (e.status === 0) return 'No hay conexión con GitHub. Revisa tu internet e intenta otra vez.';
+  if (e.status === 401) return 'Tu clave ya no funciona (venció o la borraste). Entra con una nueva.';
+  if (e.status === 403 && /rate limit/i.test(e.message)) return 'GitHub está recibiendo demasiadas peticiones. Intenta en unos minutos.';
+  if (e.status === 403) return 'Tu clave no tiene permiso para guardar en este repositorio. Revisa que tenga "Contents: Read and write" (o "public_repo" si es classic).';
+  if (e.status === 404) return 'No encontré el repositorio. Revisa el nombre o que tu clave tenga acceso a él.';
+  return 'GitHub respondió: ' + e.message;
+};
+
+/* ---------- datos de la lista ---------- */
+let yo = '', sha = null, extra = {}, niveles = [], original = '', cambios = [], ocupado = false, repoCargado = '';
+const CONOCIDOS = ['nombre', 'verificador', 'video', 'creadores', 'publicador', 'requisito', 'registros'];
+const normalizar = lista => (Array.isArray(lista) ? lista : []).filter(n => n && typeof n === 'object').map(n => ({
+  ...n,
+  nombre: String(n.nombre ?? '').trim(),
+  verificador: String(n.verificador ?? '').trim(),
+  video: String(n.video ?? '').trim(),
+  creadores: Array.isArray(n.creadores) ? n.creadores.map(c => String(c).trim()).filter(Boolean) : [],
+  publicador: String(n.publicador ?? '').trim(),
+  requisito: Number(n.requisito) >= 1 && Number(n.requisito) <= 99 ? Math.round(Number(n.requisito)) : null,
+  registros: (Array.isArray(n.registros) ? n.registros : []).filter(r => r && String(r.jugador ?? '').trim())
+    .map(r => ({ ...r, jugador: String(r.jugador).trim(), progreso: Math.max(0, Math.min(100, Math.round(Number(r.progreso) || 0))) })),
+}));
+// así se escribe cada nivel en lista.json: en orden y sin los campos opcionales vacíos
+const paraGuardar = n => {
+  const o = { nombre: n.nombre, verificador: n.verificador };
+  if (n.video) o.video = n.video;
+  if (n.creadores.length) o.creadores = n.creadores;
+  if (n.publicador) o.publicador = n.publicador;
+  if (n.requisito) o.requisito = n.requisito;
+  for (const [k, v] of Object.entries(n)) if (!CONOCIDOS.includes(k)) o[k] = v; // lo que ya traía, se queda
+  o.registros = n.registros;
+  return o;
+};
+const textoLista = () => JSON.stringify({ ...extra, niveles: niveles.map(paraGuardar) }, null, 2) + '\n';
+const sucio = () => textoLista() !== original;
+const usarArchivo = (texto, nuevoSha) => {
+  const datos = JSON.parse(texto);
+  extra = Array.isArray(datos) ? {} : Object.fromEntries(Object.entries(datos).filter(([k]) => k !== 'niveles'));
+  niveles = normalizar(Array.isArray(datos) ? datos : datos.niveles);
+  sha = nuevoSha;
+  original = textoLista();
+  cambios = [];
+};
+const cargar = async () => {
+  try {
+    const d = await api(`/repos/${cfg.repo}/contents/${ARCHIVO}`);
+    usarArchivo(deBase64(d.content), d.sha);
+  } catch (e) {
+    if (e.status !== 404) throw e;
+    // todavía no existe lista.json: se crea al guardar por primera vez
+    extra = {}; niveles = []; sha = null; original = textoLista(); cambios = [];
+  }
+  pintar();
+};
+const anotar = (texto, mover) => {
+  // varios movimientos seguidos del mismo nivel cuentan como uno
+  const u = cambios[cambios.length - 1];
+  if (mover && u && u.mover === mover) cambios[cambios.length - 1] = { texto, mover };
+  else cambios.push({ texto, mover });
+  if (!sucio()) cambios = [];
+  pintar();
+};
+const mensaje = () => {
+  const t = cambios.map(c => c.texto);
+  const m = !t.length ? 'Actualizar la lista' : t.length === 1 ? t[0] : `Actualizar la lista: ${t.join('; ')}`;
+  return m.length > 240 ? m.slice(0, 239) + '…' : m;
+};
+
+/* ---------- pantallas ---------- */
+const mostrar = cual => {
+  $('#pInicio').hidden = true;
+  $('#pEntrar').hidden = cual !== 'entrar';
+  $('#pEditor').hidden = cual !== 'editor';
+  $('#pForm').hidden = cual !== 'form';
+  $('#salir').hidden = cual === 'entrar';
+  $('#sub').hidden = cual === 'entrar' || !yo;
+  $('#sub').textContent = yo ? `${cfg.apodo || '@' + yo} · ${cfg.repo}` : '';
+  $('#ver').href = linkLista(cfg.repo);
+  pintarBarra();
+};
+let tab = 'niveles';
+const irA = t => {
+  tab = t;
+  document.querySelectorAll('[data-tab]').forEach(b => { if (b.dataset.tab === t) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
+  $('#tNiveles').hidden = t !== 'niveles';
+  $('#tHistorial').hidden = t !== 'historial';
+  if (t === 'historial') pintarHistorial();
+};
+let tAviso;
+const avisar = txt => {
+  const a = $('#aviso');
+  a.textContent = txt; a.hidden = false;
+  clearTimeout(tAviso); tAviso = setTimeout(() => { a.hidden = true; }, 4000);
+};
+// pregunta con botones; regresa el valor del botón que toques
+const preguntar = (txt, botones) => new Promise(listo => {
+  const m = $('#modal'), cajas = $('#mBtns'), antes = document.activeElement;
+  $('#mTxt').textContent = txt;
+  cajas.innerHTML = '';
+  const cerrar = v => { m.hidden = true; document.removeEventListener('keydown', tecla); if (antes && antes.focus) antes.focus(); listo(v); };
+  const tecla = e => { if (e.key === 'Escape') cerrar(null); };
+  for (const b of botones) {
+    const el = document.createElement('button');
+    el.type = 'button'; el.className = 'btn' + (b.tipo ? ' ' + b.tipo : ''); el.textContent = b.t;
+    el.onclick = () => cerrar(b.v ?? null);
+    cajas.append(el);
+  }
+  m.hidden = false;
+  document.addEventListener('keydown', tecla);
+  cajas.lastChild.focus();
+});
+
+/* ---------- lista de niveles ---------- */
+const SUBIR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const BAJAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const pintarNiveles = () => {
+  const q = norm($('#filtro').value.trim());
+  const vis = niveles.map((n, i) => ({ n, i })).filter(({ n }) => !q || norm([n.nombre, n.verificador, ...n.creadores].join(' ')).includes(q));
+  $('#nivs').innerHTML = vis.map(({ n, i }) => {
+    const recs = n.registros.length;
+    return `<li class="niv">
+  <button class="nivb" type="button" data-editar="${i}"><span class="nt"><span class="k">#${i + 1}</span>${esc(n.nombre)}</span><span class="nm">✓ ${esc(n.verificador)} · ${recs} ${recs === 1 ? 'récord' : 'récords'}${n.video ? '' : ' · sin video'}</span></button>
+  <span class="mov"><button class="ib" type="button" data-mover="${i}" data-d="-1" aria-label="Subir ${esc(n.nombre)}"${i === 0 ? ' disabled' : ''}>${SUBIR}</button><button class="ib" type="button" data-mover="${i}" data-d="1" aria-label="Bajar ${esc(n.nombre)}"${i === niveles.length - 1 ? ' disabled' : ''}>${BAJAR}</button></span>
+</li>`;
+  }).join('');
+  const v = $('#vacio');
+  v.hidden = vis.length > 0;
+  v.textContent = niveles.length ? `Ningún nivel coincide con «${$('#filtro').value.trim()}».` : 'Todavía no hay niveles. Toca "+ Agregar" para poner el primero.';
+  // nombres que ya existen, para sugerirlos al escribir (y evitar el mismo jugador escrito distinto)
+  const nombres = new Set();
+  for (const n of niveles) { if (n.verificador) nombres.add(n.verificador); for (const r of n.registros) nombres.add(r.jugador); }
+  $('#nombres').innerHTML = [...nombres].sort((a, b) => a.localeCompare(b, 'es')).map(x => `<option value="${esc(x)}">`).join('');
+};
+const pintarBarra = () => {
+  const hay = sucio() && !$('#pEditor').hidden;
+  $('#gbar').hidden = !hay;
+  const k = Math.max(1, cambios.length);
+  $('#gTxt').innerHTML = ocupado ? '<b>Guardando…</b>' : `<b>${k} ${k === 1 ? 'cambio' : 'cambios'}</b> sin guardar`;
+  $('#gOk').disabled = $('#gDesc').disabled = ocupado;
+};
+const pintar = () => { pintarNiveles(); pintarBarra(); };
+
+$('#filtro').addEventListener('input', pintarNiveles);
+$('#nivs').addEventListener('click', e => {
+  const m = e.target.closest('[data-mover]');
+  if (m) {
+    const i = Number(m.dataset.mover), j = i + Number(m.dataset.d);
+    if (j < 0 || j >= niveles.length) return;
+    [niveles[i], niveles[j]] = [niveles[j], niveles[i]];
+    anotar(`Mover «${niveles[j].nombre}» al #${j + 1}`, niveles[j]);
+    // que el botón siga bajo el dedo para poder seguir moviéndolo
+    const sig = $(`#nivs [data-mover="${j}"][data-d="${m.dataset.d}"]`) || $(`#nivs [data-mover="${j}"]`);
+    if (sig) sig.focus({ preventScroll: true });
+    return;
+  }
+  const ed = e.target.closest('[data-editar]');
+  if (ed) abrirForm(Number(ed.dataset.editar));
+});
+$('#bNuevo').addEventListener('click', () => abrirForm(-1));
+document.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => irA(b.dataset.tab)));
+
+/* ---------- formulario de un nivel ---------- */
+let editando = -1, recs = [];
+const pintarRecs = () => {
+  $('#fRecs').innerHTML = recs.map((r, k) => `<li class="rec">
+  <input class="inp nombre" data-k="${k}" data-c="jugador" value="${esc(r.jugador)}" placeholder="Jugador" list="nombres" autocomplete="off" aria-label="Jugador del récord ${k + 1}">
+  <span class="pct"><input class="inp" data-k="${k}" data-c="progreso" value="${esc(r.progreso)}" type="number" inputmode="numeric" min="0" max="100" step="1" aria-label="Progreso del récord ${k + 1}"><b>%</b></span>
+  <button class="ib" type="button" data-quitar="${k}" aria-label="Quitar récord ${k + 1}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+</li>`).join('');
+};
+const mini = () => {
+  const id = idVideo($('#fVideo').value), m = $('#fMini');
+  m.hidden = !id;
+  if (id) m.querySelector('img').src = `https://i.ytimg.com/vi/${encodeURIComponent(id)}/mqdefault.jpg`;
+};
+const errorForm = (txt, campo) => {
+  const e = $('#eForm');
+  e.textContent = txt || ''; e.hidden = !txt;
+  document.querySelectorAll('#fNivel .mal').forEach(x => x.classList.remove('mal'));
+  if (campo) { campo.classList.add('mal'); campo.focus(); }
+};
+const abrirForm = i => {
+  editando = i;
+  const n = i >= 0 ? niveles[i] : null, max = n ? niveles.length : niveles.length + 1;
+  $('#fTit').textContent = n ? 'Editar nivel' : 'Nuevo nivel';
+  $('#fNombre').value = n ? n.nombre : '';
+  $('#fVer').value = n ? n.verificador : '';
+  $('#fVideo').value = n ? n.video : '';
+  $('#fPos').value = n ? i + 1 : max;
+  $('#fPos').max = max;
+  $('#fPosAyuda').textContent = `Del 1 al ${max}. El #1 es el más difícil; los demás se recorren solos.`;
+  $('#fCre').value = n ? n.creadores.join(', ') : '';
+  $('#fReq').value = n && n.requisito ? n.requisito : '';
+  recs = n ? n.registros.filter(r => r.jugador !== n.verificador).map(r => ({ ...r })) : [];
+  pintarRecs(); mini(); errorForm('');
+  $('#fBorrar').hidden = !n;
+  mostrar('form');
+  try { history.pushState({ form: true }, ''); } catch (e) {}
+  scrollTo(0, 0);
+  if (!n) $('#fNombre').focus();
+};
+const cerrarForm = () => { mostrar('editor'); pintar(); };
+const salirForm = () => { if (history.state && history.state.form) history.back(); else cerrarForm(); };
+addEventListener('popstate', () => { if (!$('#pForm').hidden) cerrarForm(); });
+
+$('#fVideo').addEventListener('input', mini);
+$('#fRecs').addEventListener('input', e => {
+  const x = e.target.closest('[data-k]');
+  if (x) recs[Number(x.dataset.k)][x.dataset.c] = x.value;
+});
+$('#fRecs').addEventListener('click', e => {
+  const q = e.target.closest('[data-quitar]');
+  if (!q) return;
+  recs.splice(Number(q.dataset.quitar), 1);
+  pintarRecs();
+});
+$('#fAddRec').addEventListener('click', () => {
+  recs.push({ jugador: '', progreso: 100 });
+  pintarRecs();
+  $(`#fRecs [data-k="${recs.length - 1}"][data-c="jugador"]`).focus();
+});
+$('#fAtras').addEventListener('click', salirForm);
+$('#fCancelar').addEventListener('click', salirForm);
+$('#fBorrar').addEventListener('click', async () => {
+  const n = niveles[editando];
+  if (!n) return;
+  const v = await preguntar(`¿Quitar «${n.nombre}» de la lista? Los niveles de abajo suben un lugar.`, [{ t: 'Cancelar' }, { t: 'Quitar', tipo: 'pri', v: true }]);
+  if (!v) return;
+  niveles.splice(editando, 1);
+  anotar(`Quitar «${n.nombre}»`);
+  salirForm();
+});
+$('#fNivel').addEventListener('submit', e => {
+  e.preventDefault();
+  const fNombre = $('#fNombre'), fVer = $('#fVer'), fVideo = $('#fVideo'), fPos = $('#fPos'), fReq = $('#fReq');
+  const nombre = fNombre.value.trim(), ver = fVer.value.trim(), textoVideo = fVideo.value.trim(), id = idVideo(textoVideo);
+  const max = editando >= 0 ? niveles.length : niveles.length + 1, pos = Number(fPos.value);
+  const req = fReq.value.trim() === '' ? null : Number(fReq.value);
+  if (!nombre) return errorForm('Escribe el nombre del nivel.', fNombre);
+  if (!ver) return errorForm('Escribe quién lo verificó.', fVer);
+  if (textoVideo && !id) return errorForm('Ese link no parece de un video de YouTube.', fVideo);
+  if (!Number.isInteger(pos) || pos < 1 || pos > max) return errorForm(`La posición va del 1 al ${max}.`, fPos);
+  if (req !== null && !(Number.isInteger(req) && req >= 1 && req <= 99)) return errorForm('El requisito va del 1 al 99%.', fReq);
+  const vistos = new Set([norm(ver)]), lista = [];
+  for (let k = 0; k < recs.length; k++) {
+    const jug = String(recs[k].jugador).trim(), p = Number(recs[k].progreso);
+    const campoJ = $(`#fRecs [data-k="${k}"][data-c="jugador"]`), campoP = $(`#fRecs [data-k="${k}"][data-c="progreso"]`);
+    if (!jug) return errorForm('Falta el nombre del jugador en un récord.', campoJ);
+    if (!Number.isInteger(p) || p < 0 || p > 100) return errorForm('El progreso va de 0 a 100.', campoP);
+    if (vistos.has(norm(jug))) return errorForm(norm(jug) === norm(ver) ? `${jug} es el verificador: ya cuenta con 100%.` : `${jug} aparece dos veces en los récords.`, campoJ);
+    vistos.add(norm(jug));
+    lista.push({ ...recs[k], jugador: jug, progreso: p });
+  }
+  const antes = editando >= 0 ? niveles[editando] : null;
+  const recVer = antes && antes.registros.find(r => r.jugador === antes.verificador);
+  const nuevo = {
+    ...(antes || {}),
+    nombre, verificador: ver,
+    video: id ? `https://youtu.be/${id}` : '',
+    creadores: $('#fCre').value.split(',').map(c => c.trim()).filter(Boolean),
+    publicador: antes ? antes.publicador : '',
+    requisito: req,
+    registros: [{ ...(recVer || {}), jugador: ver, progreso: 100 }, ...lista],
+  };
+  const antesTexto = antes ? JSON.stringify(paraGuardar(antes)) : '';
+  if (editando >= 0) niveles.splice(editando, 1);
+  niveles.splice(pos - 1, 0, nuevo);
+  if (!antes) anotar(`Agregar «${nombre}» en el #${pos}`);
+  else if (antesTexto !== JSON.stringify(paraGuardar(nuevo)) || pos !== editando + 1) anotar(`Editar «${nombre}»${pos !== editando + 1 ? ` y moverlo al #${pos}` : ''}`);
+  salirForm();
+});
+
+/* ---------- guardar en GitHub ---------- */
+const shaActual = async () => {
+  try { return (await api(`/repos/${cfg.repo}/contents/${ARCHIVO}`)).sha; }
+  catch (e) { if (e.status === 404) return null; throw e; }
+};
+const guardar = async (encima = false) => {
+  if (ocupado || !sucio()) return;
+  ocupado = true; pintarBarra();
+  let conflicto = false;
+  try {
+    const cuerpo = { message: mensaje(), content: aBase64(textoLista()) };
+    if (cfg.apodo) cuerpo.author = cuerpo.committer = { name: cfg.apodo, email: 'editor@demonlist.invalid' };
+    const usar = encima ? await shaActual() : sha;
+    if (usar) cuerpo.sha = usar;
+    const r = await api(`/repos/${cfg.repo}/contents/${ARCHIVO}`, { method: 'PUT', body: JSON.stringify(cuerpo) });
+    sha = r.content.sha; original = textoLista(); cambios = [];
+    avisar('Guardado. La lista se actualiza en más o menos un minuto.');
+  } catch (e) {
+    if (e.status === 409 || (e.status === 422 && /sha|match/i.test(e.message))) conflicto = true;
+    else if (e.status === 401) { ocupado = false; return pedirClave(explicar(e)); }
+    else avisar(explicar(e));
+  } finally {
+    ocupado = false; pintar();
+  }
+  if (!conflicto) return;
+  const v = await preguntar('Alguien más guardó la lista mientras editabas. ¿Qué hago con tus cambios?', [
+    { t: 'Ver la versión nueva', v: 'nueva' },
+    { t: 'Guardar la mía encima', tipo: 'pri', v: 'encima' },
+  ]);
+  if (v === 'encima') return guardar(true);
+  if (v === 'nueva') {
+    try { await cargar(); avisar('Cargué la versión nueva. Tus cambios se descartaron.'); } catch (e) { avisar(explicar(e)); }
+  }
+};
+$('#gOk').addEventListener('click', () => guardar());
+$('#gDesc').addEventListener('click', async () => {
+  const v = await preguntar('¿Descartar los cambios que no has guardado?', [{ t: 'Cancelar' }, { t: 'Descartar', tipo: 'pri', v: true }]);
+  if (!v) return;
+  usarArchivo(original, sha);
+  pintar();
+});
+addEventListener('beforeunload', e => { if (sucio()) { e.preventDefault(); e.returnValue = ''; } });
+
+/* ---------- historial ---------- */
+const pintarHistorial = async () => {
+  const h = $('#hist');
+  h.innerHTML = '<li class="cargando">Cargando…</li>';
+  try {
+    const lista = await api(`/repos/${cfg.repo}/commits?path=${encodeURIComponent(ARCHIVO)}&per_page=30`);
+    h.innerHTML = lista.length ? lista.map((c, i) => {
+      const quien = c.author && c.author.login ? '@' + c.author.login : (c.commit.author && c.commit.author.name) || 'alguien';
+      const fecha = c.commit.author ? c.commit.author.date : c.commit.committer.date;
+      return `<li class="hi"><div><b>${esc(c.commit.message.split('\n')[0])}</b><span>${esc(quien)} · ${esc(cuando(fecha))}</span></div>${i ? `<button class="btn" type="button" data-version="${esc(c.sha)}" data-etq="${esc(`de ${quien} del ${fechaCorta(fecha)}`)}">Usar esta</button>` : '<span class="actual">Actual</span>'}</li>`;
+    }).join('') : '<li class="cargando">Todavía no hay cambios guardados.</li>';
+  } catch (e) {
+    h.innerHTML = `<li class="cargando">${esc(explicar(e))}</li>`;
+  }
+};
+$('#hist').addEventListener('click', async e => {
+  const b = e.target.closest('[data-version]');
+  if (!b) return;
+  if (sucio() && !(await preguntar('Tienes cambios sin guardar. Si cargas esa versión, se pierden. ¿Seguir?', [{ t: 'Cancelar' }, { t: 'Cargarla', tipo: 'pri', v: true }]))) return;
+  b.disabled = true;
+  try {
+    const d = await api(`/repos/${cfg.repo}/contents/${ARCHIVO}?ref=${encodeURIComponent(b.dataset.version)}`);
+    const datos = JSON.parse(deBase64(d.content));
+    niveles = normalizar(Array.isArray(datos) ? datos : datos.niveles);
+    cambios = [];
+    anotar(`Volver a la versión ${b.dataset.etq}`);
+    irA('niveles');
+    avisar(sucio() ? 'Cargué esa versión. Revísala y toca Guardar para publicarla.' : 'Esa versión es igual a la actual.');
+  } catch (err) { avisar(explicar(err)); }
+  b.disabled = false;
+});
+
+/* ---------- entrar y salir ---------- */
+// borrar: si la clave ya no sirve; si solo falló la conexión, se queda para reintentar
+const pedirClave = (msg, borrar = true) => {
+  if (borrar) { cfg.token = ''; guardarCfg(); }
+  yo = '';
+  $('#repo').value = cfg.repo; $('#token').value = cfg.token || ''; $('#apodo').value = cfg.apodo || '';
+  const e = $('#eEntrar'); e.textContent = msg || ''; e.hidden = !msg;
+  mostrar('entrar');
+};
+const entrar = async () => {
+  const info = await api(`/repos/${cfg.repo}`);
+  if (!info.permissions || !info.permissions.push) { const x = new Error('sin permiso'); x.status = 'push'; throw x; }
+  yo = (await api('/user')).login;
+  // si se le venció la clave a media edición, al volver a entrar sigue con lo que no había guardado
+  if (repoCargado === cfg.repo && sucio()) pintar();
+  else { await cargar(); repoCargado = cfg.repo; }
+  mostrar('editor'); irA(tab);
+};
+const motivo = x => x.status === 'push' ? 'Tu cuenta puede ver el repositorio, pero no guardar en él. Pídele al dueño que te agregue como colaborador.'
+  : x.status === 401 ? 'Esa clave no funciona. Revisa que la copiaste completa (o que no haya vencido).'
+  : x instanceof SyntaxError ? 'lista.json no tiene un formato válido. Revísalo en GitHub o vuelve a una versión anterior desde ahí.'
+  : explicar(x);
+$('#fEntrar').addEventListener('submit', async e => {
+  e.preventDefault();
+  const repo = limpiarRepo($('#repo').value), token = $('#token').value.trim(), err = $('#eEntrar'), b = $('#bEntrar');
+  const fallo = txt => { err.textContent = txt; err.hidden = false; };
+  if (!/^[\w.-]+\/[\w.-]+$/.test(repo)) return fallo('Escribe el repositorio como usuario/repositorio.');
+  if (!token) return fallo('Pega tu clave de GitHub.');
+  err.hidden = true; b.disabled = true; b.textContent = 'Entrando…';
+  cfg = { repo, token, apodo: $('#apodo').value.trim().slice(0, 40) };
+  try {
+    await entrar();
+    guardarCfg();
+  } catch (x) {
+    cfg.token = '';
+    fallo(motivo(x));
+  }
+  b.disabled = false; b.textContent = 'Entrar';
+});
+$('#salir').addEventListener('click', async () => {
+  if (sucio() && !(await preguntar('Tienes cambios sin guardar. Si sales, se pierden. ¿Salir de todos modos?', [{ t: 'Cancelar' }, { t: 'Salir', tipo: 'pri', v: true }]))) return;
+  extra = {}; niveles = []; sha = null; original = textoLista(); cambios = []; repoCargado = '';
+  pedirClave('');
+});
+
+/* ---------- al abrir ---------- */
+if (!cfg.repo) cfg.repo = repoDeLaPagina();
+(async () => {
+  if (!cfg.token || !cfg.repo) return pedirClave('');
+  try { await entrar(); }
+  catch (x) { pedirClave(x.status === 401 ? explicar(x) : motivo(x), x.status === 401 || x.status === 'push'); }
+})();
+}
+</script>
+</body>
+</html>
