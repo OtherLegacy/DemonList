@@ -96,11 +96,6 @@ a{color:inherit}button,input{font:inherit;color:inherit}
 <style>
 /* al final de cada página queda el mismo espacio que hay entre el texto de arriba y lo primero de la página */
 .lay{padding-bottom:calc(26px + .2 * clamp(34px,5.2vw,52px))}
-/* Lista, Jugadores y Reglas van de lado a lado: se deslizan con el dedo y se enganchan como carrusel */
-.pager{overflow:hidden;touch-action:pan-y pinch-zoom}
-.pista{display:flex;align-items:flex-start;will-change:transform}
-.pg{flex:0 0 100%;min-width:0}
-.arr :is(a,button):active{opacity:1}
 .rows{list-style:none;margin:0 -8px;padding:0;display:grid;gap:6px}
 .rows .row{display:grid;grid-template-columns:clamp(132px,38%,320px) minmax(0,1fr);gap:clamp(12px,2.5vw,22px);align-items:center;padding:8px;border-radius:14px;text-decoration:none}
 .rows a.row:hover{background:var(--soft)}
@@ -126,7 +121,7 @@ a{color:inherit}button,input{font:inherit;color:inherit}
 .sin-pts .pts{display:none}
 </style>
 <main>
-<div class="pager" id="pager"><div class="pista" id="pista">
+<div id="secciones">
 <section class="pg" data-v="lista">
   <div class="wrap intro">
     <h1 class="t">Los demons más difíciles&nbsp;de OtherLegacy</h1>
@@ -150,7 +145,7 @@ a{color:inherit}button,input{font:inherit;color:inherit}
 .bar i{position:absolute;left:0;top:0;bottom:0;width:var(--w);border-radius:3px;background:var(--mute)}
 .cv .bar i{background:var(--ink)}
 </style>
-<section class="pg vista" data-v="jugadores">
+<section class="pg vista" data-v="jugadores" hidden>
   <div class="wrap intro">
     <h2 class="t">Ranking de jugadores</h2>
     <p>Cada quien suma los puntos de los niveles que verificó.</p>
@@ -171,7 +166,7 @@ a{color:inherit}button,input{font:inherit;color:inherit}
 .cv>span:last-child{text-align:right;font-weight:600}
 .vista[data-v=reglas]{padding-bottom:35px}
 </style>
-<section class="pg vista" data-v="reglas">
+<section class="pg vista" data-v="reglas" hidden>
   <div class="wrap intro">
     <h2 class="t">Reglas</h2>
     <p>Qué se necesita para que cuente una verificación y cómo se cuentan los puntos.</p>
@@ -195,7 +190,7 @@ a{color:inherit}button,input{font:inherit;color:inherit}
     </div>
   </div>
 </section>
-</div></div>
+</div>
 
 <style>
 .pant{padding-bottom:72px}
@@ -343,16 +338,15 @@ const aplicar = () => {
 });
 aplicar();
 
-/* ---------- páginas que se deslizan de lado: Lista, Jugadores y Reglas ----------
-   Se cambian deslizando el dedo o tocando las píldoras. Al soltar, la página sigue con la
-   velocidad que traía tu dedo y va frenando suave hasta engancharse, sin tirones (como en Android).
-   Cada vez que llegas a una página (deslizando, con las píldoras o con Atrás y Adelante),
+/* ---------- pestañas: Lista, Jugadores y Reglas ----------
+   Se cambian tocando las píldoras (o con Atrás y Adelante). Cada vez que llegas a una pestaña,
    empieza desde su principio, aunque antes la hubieras dejado más abajo.
    Buscar es una pantalla aparte: al volver de ella sigues donde ibas. Ajustes es un panel que sale de lado. */
 const PESTANAS = ['lista', 'jugadores', 'reglas'], PANTALLAS = ['buscar'];
-const pager = $('#pager'), pista = $('#pista'), paginas = [...pista.querySelectorAll(':scope > .pg')];
+const secciones = $('#secciones'), paginas = [...secciones.querySelectorAll(':scope > .pg')];
 let pagina = 'lista', actual = '', ultima = 'lista', desdeDentro = false, yMain = 0, ignorar = false, restaurar = false;
-const topPager = () => pager.getBoundingClientRect().top + scrollY;
+const enPestana = () => PESTANAS.includes(actual);
+const quieto = matchMedia('(prefers-reduced-motion: reduce)');
 // mueve la pantalla sin que la barra de arriba lo tome como si fuera tu dedo
 const saltar = y => {
   y = Math.max(0, Math.round(y));
@@ -361,107 +355,32 @@ const saltar = y => {
   scrollTo(0, y);
   if (scrollY !== antes) ignorar = true;
 };
-const pag = n => paginas[PESTANAS.indexOf(n)];
-const ancho = () => pager.clientWidth;
-// el carrusel llega por lo menos hasta abajo de la pantalla: aunque la página sea corta (pocos niveles),
-// también se puede deslizar de lado en lo vacío, y eso no agrega espacio de más para bajar
-const ajustarAlto = () => { pager.style.height = Math.max(pag(pagina).offsetHeight, Math.floor(innerHeight - topPager())) + 'px'; };
-// mientras se desliza, el carrusel llega hasta abajo de la pantalla para que las páginas de al lado se vean completas
-const abrirAlto = () => { pager.style.height = Math.max(pag(pagina).offsetHeight, Math.floor(scrollY - topPager() + innerHeight)) + 'px'; };
-// a qué altura queda la pantalla al llegar a la página n (desde: la altura de ahorita): siempre en su principio.
-// Si ya habías bajado, la página empieza justo debajo de la barra de "Demon List" (o hasta arriba, si la barra
+// a qué altura queda la pantalla al llegar a una pestaña (desde: la altura de ahorita): siempre en su principio.
+// Si ya habías bajado, la pestaña empieza justo debajo de la barra de "Demon List" (o hasta arriba, si la barra
 // está escondida); si todavía se ven las píldoras, la parte de arriba se queda como está.
-const destino = (n, desde = scrollY) => {
-  const tp = topPager(), barra = Math.max(0, alto + off); // lo que se ve de la barra de arriba
-  return Math.round(Math.max(0, Math.min(desde, tp - barra, tp + pag(n).offsetHeight - innerHeight)));
+const destino = (desde = scrollY) => {
+  const tp = secciones.getBoundingClientRect().top + scrollY, barra = Math.max(0, alto + off); // lo que se ve de la barra de arriba
+  return Math.round(Math.max(0, Math.min(desde, tp - barra)));
 };
-let marcada = '';
 const marcar = n => {
-  if (n === marcada) return;
-  marcada = n;
   document.querySelectorAll('.nav a').forEach(a => { if (a.getAttribute('href') === '#' + n) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
 };
-// las páginas de al lado se acomodan para verse tal como van a quedar cuando llegues a ellas
-// (así, al deslizar ya se ven desde su principio y al llegar nada brinca)
-const vecinas = () => {
-  if (pager.hidden) return;
-  paginas.forEach((p, i) => {
-    const n = PESTANAS[i], d = n === pagina ? 0 : scrollY - destino(n);
-    const t = Math.abs(d) < 0.5 ? '' : `translateY(${d}px)`;
-    if (p.style.transform !== t) p.style.transform = t;
-  });
+// enseña solo la pestaña n
+const mostrar = n => {
+  pagina = n;
+  paginas.forEach((p, i) => { p.hidden = PESTANAS[i] !== n; });
+  marcar(n);
 };
-// cuando ya llegaste a una página
-const asentar = n => {
-  if (pager.hidden) return marcar(pagina);
+// cambia a la pestaña n y la deja en su principio
+const irA = n => {
   alListo = null;
-  if (n !== pagina) {
-    const y = destino(n);
-    pagina = n;
-    paginas.forEach(p => { p.style.transform = ''; });
-    pager.style.height = Math.max(pager.offsetHeight, pag(n).offsetHeight) + 'px';
-    saltar(y);
-  }
-  actual = ultima = n;
-  ajustarAlto();
-  vecinas();
-  marcar(n);
-  if (location.hash !== '#' + n && !PANTALLAS.includes(location.hash.slice(1))) location.replace('#' + n); // si vas a Buscar, no la regresa
+  if (n === pagina) return;
+  const y0 = scrollY, y = destino(y0);
+  mostrar(n);
+  if (scrollY !== y0) ignorar = true; // si la nueva es más corta, el navegador ya subió la pantalla solo
+  saltar(y);
 };
-
-// la pista: x es dónde está (o a dónde va, si hay una animación en camino)
-let x = 0, mov = null, toque = null, arrastre = false, tragar = false, tragarHasta = 0;
-const quieto = matchMedia('(prefers-reduced-motion: reduce)');
-const poner = px => { x = px; pista.style.transform = `translate3d(${px}px,0,0)`; };
-// la curva sale a la velocidad que traía (s) y frena suave hasta quedar quieta justo en la página
-const curva = (s, u) => u * (s + u * (3 - 2 * s + u * (s - 2)));
-const rapidez = (s, u) => s + u * (6 - 4 * s + 3 * u * (s - 2));
-// la detiene justo donde va y dice a qué velocidad iba (px por ms)
-const frenar = () => {
-  if (!mov) return 0;
-  const m = mov, u = Math.min(1, Math.max(0, ((m.a.currentTime || 0) + m.adelanto) / m.T));
-  mov = null;
-  m.a.onfinish = null;
-  poner(m.x0 + m.d * curva(m.s, u));
-  m.a.cancel();
-  return m.d * rapidez(m.s, u) / m.T;
-};
-// lleva la pista hasta la página n. v: velocidad que ya traía, para seguir sin tirones.
-// conPildora: con una píldora o el teclado sale decidida y va frenando.
-const deslizar = (n, v, conPildora) => {
-  if (mov) frenar();
-  const w = ancho(), meta = -PESTANAS.indexOf(n) * w, d = meta - x, D = Math.abs(d);
-  marcar(n);
-  if (D < 1 || !w || quieto.matches) { poner(meta); return asentar(n); }
-  const vt = v * Math.sign(d); // lo que ya avanzaba hacia esa página
-  const tope = 160 + 120 * Math.min(1.5, D / w); // una página completa: 0.28 s
-  const T = vt > 0.05 ? Math.max(110, Math.min(tope, 2.2 * D / vt)) : tope;
-  let s = vt * T / D;
-  s = conPildora && s >= 0 ? Math.max(2, Math.min(3, s)) : Math.max(-1, Math.min(3, s));
-  const adelanto = conPildora && !v ? 0 : Math.min(8, T / 4), desde = x; // si ya iba moviéndose, no se queda quieta ni un cuadro
-  abrirAlto();
-  vecinas();
-  poner(meta);
-  const a = pista.animate([{ transform: `translate3d(${desde}px,0,0)` }, { transform: `translate3d(${meta}px,0,0)` }],
-    { duration: T, delay: -adelanto, easing: `cubic-bezier(0.3333,${(s / 3).toFixed(4)},0.6667,1)` });
-  mov = { a, n, x0: desde, d, T, s, adelanto };
-  a.onfinish = () => { if (mov && mov.a === a) { mov = null; asentar(n); } };
-};
-const irA = n => deslizar(n, frenar(), true);
-// termina de golpe lo que iba haciendo (al irte a Buscar o si cambia el ancho)
-const acabar = () => {
-  let n = pagina;
-  if (mov) { n = mov.n; frenar(); }
-  else if (toque && arrastre) n = PESTANAS[Math.max(0, Math.min(PESTANAS.length - 1, Math.round(-x / toque.w)))];
-  if (toque) { toque = null; arrastre = false; pager.classList.remove('arr'); }
-  poner(-PESTANAS.indexOf(n) * ancho());
-  asentar(n);
-};
-
-// con el dedo: la página va pegada al dedo y, al soltar, sigue con su misma velocidad
-const resistir = (r, w) => { const lo = -(PESTANAS.length - 1) * w; return r > 0 ? r / 3 : r < lo ? lo + (r - lo) / 3 : r; }; // en las orillas se resiste
-const sinResistir = (p, w) => { const lo = -(PESTANAS.length - 1) * w; return p > 0 ? p * 3 : p < lo ? lo + (p - lo) * 3 : p; };
-// velocidad del dedo al soltar (px por ms), con lo que recorrió en sus últimos 80 ms
+// velocidad del dedo al soltar (px por ms), con lo que recorrió en sus últimos 80 ms (la usa el panel de ajustes)
 const velocidad = (hist, fin) => {
   const [tu, xu] = hist[hist.length - 1];
   if (fin - tu > 40) return 0; // se detuvo antes de soltar
@@ -474,91 +393,26 @@ const velocidad = (hist, fin) => {
   const den = n * stt - st * st;
   return n > 1 && den > 1e-9 ? (n * stx - st * sx) / den : 0;
 };
-pager.addEventListener('pointerdown', e => {
-  if (toque) return; // un dedo a la vez
-  tragarHasta = 0;
-  if (e.pointerType === 'mouse') return;
-  tragar = !!mov; // si la página iba en camino, ese toque no abre nada
-  arrastre = false;
-  toque = { id: e.pointerId, xi: e.clientX, x0: e.clientX, y0: e.clientY, w: ancho(), hist: [[e.timeStamp, e.clientX]] };
-});
-pager.addEventListener('pointermove', e => {
-  const t = toque;
-  if (!t || e.pointerId !== t.id) return;
-  const juntos = e.getCoalescedEvents ? e.getCoalescedEvents() : [];
-  for (const c of juntos.length ? juntos : [e]) t.hist.push([c.timeStamp, c.clientX]);
-  if (t.hist.length > 64) t.hist.splice(0, t.hist.length - 64);
-  if (!arrastre) {
-    const dx = e.clientX - t.x0, dy = e.clientY - t.y0, holgura = mov ? 3 : 8; // si va en camino, la agarras al instante
-    if (Math.abs(dx) < holgura || Math.abs(dx) <= Math.abs(dy)) return;
-    arrastre = tragar = true;
-    frenar(); // la agarras justo donde va
-    t.x0 += Math.sign(dx) * holgura; // sin brinco: arranca desde donde está
-    t.r0 = sinResistir(x, t.w);
-    pager.classList.add('arr');
-    try { pager.setPointerCapture(e.pointerId); } catch (err) {}
-    abrirAlto();
-    vecinas();
-  }
-  poner(resistir(t.r0 + e.clientX - t.x0, t.w));
-  marcar(PESTANAS[Math.max(0, Math.min(PESTANAS.length - 1, Math.round(-x / t.w)))]);
-});
-const soltar = e => {
-  const t = toque;
-  if (!t || e.pointerId !== t.id) return;
-  toque = null;
-  if (tragar) tragarHasta = performance.now() + 400;
-  if (!arrastre) return; // solo tocaste o te fuiste para abajo: si iba en camino, sigue igual
-  arrastre = false;
-  pager.classList.remove('arr');
-  const max = PESTANAS.length - 1, q = -x / t.w, v = velocidad(t.hist, e.timeStamp), recorrido = t.hist[t.hist.length - 1][1] - t.xi;
-  // un deslizamiento rápido pasa a la página hacia donde iba el dedo; si no, gana la que más se ve
-  let j = Math.abs(v) > 0.25 && Math.abs(recorrido) > 12 ? (v < 0 ? Math.ceil(q - 0.005) : Math.floor(q + 0.005)) : Math.round(q);
-  j = Math.max(0, Math.min(max, j));
-  deslizar(PESTANAS[j], x > 0 || x < -max * t.w ? v / 3 : v, false);
-};
-pager.addEventListener('pointerup', soltar);
-pager.addEventListener('pointercancel', soltar);
-// después de arrastrar (o si la página iba en camino), que no se abra un video sin querer
-pager.addEventListener('click', e => { if (performance.now() < tragarHasta) { e.preventDefault(); e.stopPropagation(); tragarHasta = 0; } }, true);
-const roPaginas = new ResizeObserver(() => {
-  if (pager.hidden) return;
-  if (arrastre || mov) abrirAlto(); else ajustarAlto();
-  vecinas();
-});
-paginas.forEach(p => roPaginas.observe(p));
-let anchoVisto = ancho();
-// si cambia el ancho, termina de llegar; si solo cambia el alto (la barra del navegador), se reacomodan las de al lado
-addEventListener('resize', () => {
-  if (pager.hidden) return;
-  const w = ancho();
-  if (w !== anchoVisto) { anchoVisto = w; acabar(); }
-  else { if (!arrastre && !mov) ajustarAlto(); vecinas(); }
-});
 
 const ruta = () => {
   const h = decodeURIComponent(location.hash.slice(1));
   const v = PESTANAS.includes(h) || PANTALLAS.includes(h) ? h : 'lista';
   if (v === actual) return;
   const pestana = PESTANAS.includes(v), antes = actual, veniaDePestana = PESTANAS.includes(antes);
-  if (veniaDePestana && !pestana) { acabar(); yMain = scrollY; }
-  $('#top').hidden = pager.hidden = !pestana;
+  if (veniaDePestana && !pestana) yMain = scrollY;
+  $('#top').hidden = secciones.hidden = !pestana;
   PANTALLAS.forEach(n => { $(`[data-v="${n}"]`).hidden = n !== v; });
   actual = v;
   if (pestana) {
     ultima = v;
-    if (veniaDePestana) return irA(v); // tocaste otra píldora: se desliza hasta allá
+    if (veniaDePestana) return irA(v); // tocaste otra píldora (o Atrás o Adelante)
     // al abrir la página o al volver de Buscar: queda tal como la dejaste
     const previa = pagina;
-    pagina = v;
-    poner(-PESTANAS.indexOf(v) * ancho());
-    marcar(v);
-    ajustarAlto();
+    mostrar(v);
     if (antes || restaurar) {
-      const volver = () => saltar(v === previa ? yMain : destino(v, yMain));
+      const volver = () => saltar(v === previa ? yMain : destino(yMain));
       if (datosListos) volver(); else alListo = volver; // al recargar, espera a que llegue la lista
     }
-    vecinas();
   } else {
     desdeDentro = !!antes;
     if (v === 'buscar') pintarBusqueda();
@@ -570,15 +424,10 @@ const ruta = () => {
 q0.addEventListener('input', pintarBusqueda);
 addEventListener('hashchange', ruta);
 document.addEventListener('click', e => {
-  // si la página iba en camino a otra y tocas la píldora de la que estabas, se regresa
-  const pildora = e.target.closest('.nav a');
-  if (pildora && mov && pildora.getAttribute('href') === '#' + actual && mov.n !== actual) { e.preventDefault(); irA(actual); return; }
   if (e.target.closest('[data-volver]')) {
     if (desdeDentro) history.back(); else location.replace('#' + ultima);
     return;
   }
-  // si abres Buscar mientras la página se desliza, primero termina de llegar (para volver a ella)
-  if ((mov || toque) && e.target.closest('a[href="#buscar"]')) acabar();
   // la lupa abre la búsqueda y deja el teclado listo para escribir
   if (e.target.closest('a[href="#buscar"]')) {
     e.preventDefault();
@@ -589,10 +438,10 @@ document.addEventListener('click', e => {
   // el icono de tres rayas abre o cierra el panel de ajustes
   if (e.target.closest('#btnAjustes')) { if (abierto) cerrar(); else abrir(); }
 });
-// con teclado, las flechas izquierda y derecha cambian de página (con el panel abierto, no)
+// con teclado, las flechas izquierda y derecha cambian de pestaña (con el panel abierto, no)
 document.addEventListener('keydown', e => {
-  if (abierto || pager.hidden || e.target.closest('input, textarea') || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return;
-  const n = PESTANAS[PESTANAS.indexOf(mov ? mov.n : pagina) + (e.key === 'ArrowRight' ? 1 : -1)];
+  if (abierto || !enPestana() || e.target.closest('input, textarea') || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return;
+  const n = PESTANAS[PESTANAS.indexOf(pagina) + (e.key === 'ArrowRight' ? 1 : -1)];
   if (n) location.hash = n;
 });
 
@@ -605,11 +454,14 @@ const alSoltar = () => {
   if (off === 0 || off === -alto || scrollY < alto) return;
   off = off > -alto / 2 ? 0 : -alto;
   mover(true);
-  vecinas(); // la página de al lado se acomoda a donde quedó la barra
 };
 addEventListener('scroll', () => {
   const y = Math.max(0, scrollY);
-  if (ignorar) { ignorar = false; ultY = y; vecinas(); return; } // saltos que hace la página, no tu dedo
+  if (ignorar) { // saltos que hace la página, no tu dedo
+    ignorar = false; ultY = y;
+    if (y < alto && off < -y) { off = -y; mover(false); } // hasta arriba, la barra va pegada al contenido
+    return;
+  }
   alListo = null;
   if (abierto) cerrar(); // si la página se mueve (rueda del mouse o arrastrando la barra), el panel se cierra
   off = Math.min(0, Math.max(-alto, off - (y - ultY)));
@@ -618,7 +470,6 @@ addEventListener('scroll', () => {
   mover(false);
   clearTimeout(tSoltar);
   tSoltar = setTimeout(alSoltar, 150);
-  vecinas();
 }, { passive: true });
 addEventListener('resize', () => { alto = cab.offsetHeight; });
 
@@ -666,7 +517,7 @@ const acomodarP = () => {
   panel.classList.toggle('desborda', panel.scrollHeight > panel.clientHeight + 1);
 };
 const abrir = () => {
-  if (abierto || pager.hidden) return;
+  if (abierto || !enPestana()) return;
   abierto = true;
   btnAjustes.setAttribute('aria-expanded', 'true');
   off = 0; mover(true); // la barra de arriba se queda a la vista mientras el panel está abierto
@@ -788,7 +639,7 @@ try {
   }
 } catch (e) {}
 const recordar = () => {
-  try { sessionStorage.setItem(CLAVE_SCROLL, JSON.stringify({ p: pagina, y: pager.hidden ? yMain : scrollY })); } catch (e) {}
+  try { sessionStorage.setItem(CLAVE_SCROLL, JSON.stringify({ p: pagina, y: enPestana() ? scrollY : yMain })); } catch (e) {}
 };
 addEventListener('pagehide', recordar);
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') recordar(); });
@@ -804,7 +655,7 @@ ruta();
   } catch (e) {}
   try { usarDatos(datos ?? RESPALDO); } catch (e) { usarDatos(RESPALDO); }
   datosListos = true;
-  if (alListo) { const f = alListo; alListo = null; ajustarAlto(); f(); vecinas(); }
+  if (alListo) { const f = alListo; alListo = null; f(); }
 })();
 }
 </script>
