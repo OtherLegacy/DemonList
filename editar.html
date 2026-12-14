@@ -51,10 +51,9 @@ button,input,select{font:inherit;color:inherit}
 .inp.mal{border-color:var(--rojo);background:#fff}
 .inp.corto{max-width:140px}
 .err{margin:14px 0 0;font-size:15px;color:var(--rojo)}
-.nota{margin:14px 0 0;font-size:13px;color:var(--mute)}
 
 /* entrar */
-#pEntrar p.intro{margin:12px 0 4px;color:var(--mute)}
+#fEntrar{margin-top:6px}
 #fEntrar .btn{margin-top:22px}
 .ayuda{margin-top:30px;border-top:1px solid var(--line)}
 .ayuda summary{padding:16px 0;font-weight:600;cursor:pointer}
@@ -135,14 +134,12 @@ button,input,select{font:inherit;color:inherit}
 <!-- entrar con la clave de GitHub -->
 <section class="wrap pant" id="pEntrar" hidden>
   <h2 class="t2">Entra para editar</h2>
-  <p class="intro">Los cambios se guardan en el repositorio de GitHub de la lista. Necesitas una clave de GitHub con permiso para escribir ahí.</p>
   <form id="fEntrar" novalidate>
-    <label class="campo"><span>Repositorio</span><input class="inp" id="repo" placeholder="usuario/repositorio" autocomplete="off" autocapitalize="off" spellcheck="false"><small>La cuenta u organización de GitHub y el nombre del repositorio, como OtherLegacy/DemonList. Si abres el editor desde la página de la lista, se llena solo.</small></label>
+    <label class="campo"><span>Repositorio</span><input class="inp" id="repo" placeholder="usuario/repositorio" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
     <label class="campo"><span>Clave de GitHub (token)</span><input class="inp" id="token" type="password" placeholder="ghp_…" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
-    <label class="campo"><span>Tu nombre en el historial <i class="op">(opcional)</i></span><input class="inp" id="apodo" maxlength="40" placeholder="Tu apodo" autocomplete="off"><small>Así aparecen tus cambios en el historial. Si lo dejas vacío, aparece tu usuario de GitHub.</small></label>
+    <label class="campo"><span>Tu nombre en el historial <i class="op">(opcional)</i></span><input class="inp" id="apodo" maxlength="40" placeholder="Tu apodo" autocomplete="off"></label>
     <p class="err" id="eEntrar" role="alert" hidden></p>
     <button class="btn pri ancho" type="submit" id="bEntrar">Entrar</button>
-    <p class="nota">La clave se guarda solo en este dispositivo. Para borrarla de aquí, toca el botón de salir.</p>
   </form>
   <details class="ayuda">
     <summary>¿Cómo saco mi clave?</summary>
