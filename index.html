@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Demon list de OtherLegacy</title>
-<meta name="claude:search" content="Página de la demon list de OtherLegacy, un servidor privado de Geometry Dash, que lee sus niveles de lista.json (se editan desde editar.html), en diseño minimalista estilo app de música. Arriba dice Demon List con iconos de lupa y ajustes, y píldoras para Lista, Jugadores y Reglas. La lista va del #1 hacia abajo como un listado de videos con un recuadro gris para la portada; al tocar un nivel se abre su video en YouTube. Tiene ranking de jugadores por puntos, reglas, una pantalla de búsqueda y un panel de ajustes blanco y redondeado, con la forma de la barra lateral de Samsung, que sale desde la derecha al tocar el icono de tres rayas y oscurece un poco el fondo. Fondo blanco, una sola tipografía y casi sin color.">
+<meta name="claude:search" content="Página de la demon list de OtherLegacy, un servidor privado de Geometry Dash, que lee sus niveles de lista.json (se editan desde editar.html), en diseño minimalista estilo app de música. Arriba dice Demon List con iconos de lupa y ajustes, y píldoras para Lista, Jugadores y Reglas. La lista va del #1 hacia abajo como un listado de videos, cada nivel con su portada (una imagen propia o la miniatura de su video); al tocar un nivel se abre su video en YouTube. Tiene ranking de jugadores por puntos, reglas, una pantalla de búsqueda y un panel de ajustes blanco y redondeado, con la forma de la barra lateral de Samsung, que sale desde la derecha al tocar el icono de tres rayas y oscurece un poco el fondo. Fondo blanco, una sola tipografía y casi sin color.">
 <meta name="theme-color" content="#ffffff">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -253,6 +253,11 @@ const idVideo = v => {
   const m = s.match(/(?:youtu\.be\/|[?&]v=|\/(?:shorts|embed|live)\/)([\w-]{11})/) || s.match(/^([\w-]{11})(?:[?&#]|$)/);
   return m ? m[1] : '';
 };
+// portada propia: una imagen de la carpeta portadas/ (la sube el editor) o un link https
+const rutaPortada = v => {
+  const s = String(v ?? '').trim();
+  return /^portadas\/[\w.-]+$/.test(s) || /^https:\/\/[^\s"'<>]+$/i.test(s) ? s : '';
+};
 
 /* ---------- puntos ----------
    El #1 vale 250; cada lugar baja la parte variable un 12% y nunca vale menos de 15.
@@ -263,9 +268,16 @@ const base = pos => pos > LISTA.extendida ? 0 : 15 + 235 * 0.88 ** (pos - 1);
 const CHECK = '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="currentColor"/><path d="m4.8 8.2 2.1 2.1 4.3-4.5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 // Cada nivel va como en un listado de videos: al tocarlo abre su video en YouTube.
 // Sin video, la fila se queda quieta.
+// La portada es la imagen que se subió desde el editor o, si no hay, la miniatura del video.
+const ytMini = id => `https://i.ytimg.com/vi/${encodeURIComponent(id)}/mqdefault.jpg`;
+const portada = n => {
+  if (!n.portada) return n.video ? `<img src="${ytMini(n.video)}" alt="" loading="lazy">` : '';
+  // si la imagen no carga, se usa la miniatura del video (ver el manejo de errores más abajo)
+  return `<img src="${esc(n.portada)}" alt="" loading="lazy"${n.video ? ` data-otra="${ytMini(n.video)}"` : ''}>`;
+};
 const fila = n => {
   const dentro = `
-  <span class="th">${n.video ? `<img src="https://i.ytimg.com/vi/${encodeURIComponent(n.video)}/mqdefault.jpg" alt="" loading="lazy">` : ''}</span>
+  <span class="th">${portada(n)}</span>
   <div>
     <h3 title="${esc(n.nombre)}"><span class="k">#${n.pos}</span>${esc(n.nombre)}</h3>
     <p class="who"><span class="vf" title="Verificador: ${esc(n.verificador)}">${CHECK}<span class="sr">Verificado por </span><span class="nv">${esc(n.verificador)}</span></span><span class="pts"><b>${pts(n.pts)}</b> pts</span></p>
@@ -296,6 +308,7 @@ const usarDatos = datos => {
     pos: i + 1,
     pts: base(i + 1),
     video: idVideo(n.video),
+    portada: rutaPortada(n.portada),
   }));
   // jugadores: cada quien suma los puntos de los niveles que verificó
   const J = new Map();
@@ -618,8 +631,14 @@ document.addEventListener('keydown', e => {
   f[i < 0 ? (e.shiftKey ? f.length - 1 : Math.min(1, f.length - 1)) : (i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
 });
 
-// si la portada de YouTube no carga, se quita y queda el recuadro gris
-document.addEventListener('error', e => { if (e.target.tagName === 'IMG') e.target.remove(); }, true);
+// si una portada no carga: si es la imagen propia y hay video, se pone la miniatura del video;
+// si no, se quita y queda el recuadro gris
+document.addEventListener('error', e => {
+  const img = e.target;
+  if (img.tagName !== 'IMG') return;
+  const otra = img.dataset.otra;
+  if (otra) { delete img.dataset.otra; img.src = otra; } else img.remove();
+}, true);
 
 /* ---------- el scroll lo acomoda la página, no el navegador ----------
    Si no, con Atrás o Adelante el navegador movía la pantalla por su cuenta antes de cambiar de página.
