@@ -1,6 +1,17 @@
 {
   "niveles": [
     {
+      "nombre": "Dreadcore",
+      "verificador": "Space",
+      "video": "https://youtu.be/aIoC9pKDN0s",
+      "registros": [
+        {
+          "jugador": "Space",
+          "progreso": 100
+        }
+      ]
+    },
+    {
       "nombre": "Invisible Electroman Adventures",
       "verificador": "Shion",
       "video": "https://youtu.be/HZc1TM_nZpM",
