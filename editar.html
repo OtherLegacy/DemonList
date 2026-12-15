@@ -93,8 +93,10 @@ button,input,select{font:inherit;color:inherit}
 
 /* formulario de nivel */
 .fbar{display:flex;align-items:center;gap:6px;margin-left:-10px}
-.mini{margin-top:12px;width:min(240px,70%);aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#e8e8e8}
+.mini{position:relative;width:min(240px,70%);aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#e8e8e8}
 .mini img{display:block;width:100%;height:100%;object-fit:cover}
+.mini b{position:absolute;inset:0;display:grid;place-items:center;padding:0 10px;font-size:13px;font-weight:600;text-align:center;color:var(--mute)}
+.pbtn{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:10px}
 .facc{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:30px;padding-top:18px;border-top:1px solid var(--line)}
 .facc .sp{flex:1}
 
@@ -184,7 +186,15 @@ button,input,select{font:inherit;color:inherit}
     <label class="campo"><span>Nombre del nivel</span><input class="inp" id="fNombre" autocomplete="off"></label>
     <label class="campo"><span>Verificador</span><input class="inp" id="fVer" list="nombres" autocomplete="off"></label>
     <label class="campo"><span>Video de YouTube</span><input class="inp" id="fVideo" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://youtu.be/…"><small>Pega el link tal cual, aunque traiga ?si=… al final.</small></label>
-    <div class="mini" id="fMini" hidden><img alt="Portada del video"></div>
+    <div class="campo" id="fPortada">
+      <span>Portada <i class="op">(opcional)</i></span>
+      <div class="mini" id="fMini"><img alt="Portada" hidden><b id="fSinP">Sin portada</b></div>
+      <div class="pbtn">
+        <button class="btn" type="button" id="fElegir">Elegir imagen</button>
+        <button class="btn peligro" type="button" id="fQuitarImg" hidden>Quitar imagen</button>
+      </div>
+      <input type="file" id="fArchivo" accept="image/*" hidden>
+    </div>
     <label class="campo"><span>Posición</span><input class="inp corto" id="fPos" type="number" inputmode="numeric" min="1" step="1"><small id="fPosAyuda"></small></label>
     <p class="err" id="eForm" role="alert" hidden></p>
     <div class="facc">
@@ -297,6 +307,55 @@ const explicar = e => {
   return 'GitHub respondió: ' + e.message;
 };
 
+/* ---------- portadas ----------
+   La portada de un nivel es la imagen que eliges o, si no eliges ninguna, la miniatura de su video.
+   La imagen se recorta a 16:9 como las demás portadas, se achica a 640×360 y espera en el celular
+   hasta que tocas Guardar: entonces se sube a la carpeta portadas/ del repositorio. */
+const PEND = new Map();  // imágenes elegidas que todavía no se suben: id → { base64, url, ruta }
+const VISTAS = new Map(); // portadas que se subieron desde aquí: ruta → imagen local (para no esperar a GitHub)
+const ytMini = id => `https://i.ytimg.com/vi/${encodeURIComponent(id)}/mqdefault.jpg`;
+const srcPortada = p => {
+  if (!p) return '';
+  if (p.startsWith('nueva:')) { const x = PEND.get(p.slice(6)); return x ? x.url : ''; }
+  if (VISTAS.has(p)) return VISTAS.get(p);
+  if (/^https:\/\//i.test(p)) return p;
+  return `https://raw.githubusercontent.com/${cfg.repo}/HEAD/${p.split('/').map(encodeURIComponent).join('/')}`;
+};
+const prepararImagen = async archivo => {
+  const W = 640, H = 360;
+  let img;
+  try { img = await createImageBitmap(archivo); }
+  catch (e) { throw new Error('No pude abrir esa imagen. Prueba con otra, en JPG o PNG.'); }
+  const c = document.createElement('canvas');
+  c.width = W; c.height = H;
+  const g = c.getContext('2d');
+  g.fillStyle = '#000'; g.fillRect(0, 0, W, H); // por si la imagen tiene partes transparentes
+  const k = Math.max(W / img.width, H / img.height), w = W / k, h = H / k; // recorte al centro
+  g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
+  g.drawImage(img, (img.width - w) / 2, (img.height - h) / 2, w, h, 0, 0, W, H);
+  if (img.close) img.close();
+  const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.85));
+  if (!blob) throw new Error('No pude preparar esa imagen. Prueba con otra.');
+  const base64 = await new Promise((r, x) => { const f = new FileReader(); f.onload = () => r(String(f.result).split(',')[1]); f.onerror = x; f.readAsDataURL(blob); });
+  return { base64, url: URL.createObjectURL(blob), ruta: '' };
+};
+// antes de guardar la lista se suben las imágenes nuevas, una por una
+const subirPortadas = async () => {
+  for (const n of niveles) {
+    if (!n.portada.startsWith('nueva:')) continue;
+    const id = n.portada.slice(6), p = PEND.get(id);
+    if (!p) { n.portada = ''; continue; }
+    if (!p.ruta) {
+      const ruta = `portadas/${id}.jpg`, cuerpo = { message: `Portada de «${n.nombre}»`, content: p.base64 };
+      if (cfg.apodo) cuerpo.author = cuerpo.committer = { name: cfg.apodo, email: 'editor@demonlist.invalid' };
+      try { await api(`/repos/${cfg.repo}/contents/${ruta}`, { method: 'PUT', body: JSON.stringify(cuerpo) }); }
+      catch (e) { if (e.status === 409 || e.status === 422) e.status = 500; throw e; } // no es un choque con la lista
+      p.ruta = ruta; VISTAS.set(ruta, p.url);
+    }
+    n.portada = p.ruta; // si guardar la lista falla, ya no se vuelve a subir
+  }
+};
+
 /* ---------- datos de la lista ---------- */
 let yo = '', sha = null, extra = {}, niveles = [], original = '', cambios = [], ocupado = false, repoCargado = '';
 // Mientras no exista lista.json, la página muestra su copia de respaldo; aquí se
@@ -312,12 +371,13 @@ const RESPALDO = [
     ],
   },
 ];
-const CONOCIDOS = ['nombre', 'verificador', 'video', 'creadores', 'publicador', 'requisito', 'registros'];
+const CONOCIDOS = ['nombre', 'verificador', 'video', 'portada', 'creadores', 'publicador', 'requisito', 'registros'];
 const normalizar = lista => (Array.isArray(lista) ? lista : []).filter(n => n && typeof n === 'object').map(n => ({
   ...n,
   nombre: String(n.nombre ?? '').trim(),
   verificador: String(n.verificador ?? '').trim(),
   video: String(n.video ?? '').trim(),
+  portada: String(n.portada ?? '').trim(),
   creadores: Array.isArray(n.creadores) ? n.creadores.map(c => String(c).trim()).filter(Boolean) : [],
   publicador: String(n.publicador ?? '').trim(),
   requisito: Number(n.requisito) >= 1 && Number(n.requisito) <= 99 ? Math.round(Number(n.requisito)) : null,
@@ -328,6 +388,7 @@ const normalizar = lista => (Array.isArray(lista) ? lista : []).filter(n => n &&
 const paraGuardar = n => {
   const o = { nombre: n.nombre, verificador: n.verificador };
   if (n.video) o.video = n.video;
+  if (n.portada) o.portada = n.portada;
   if (n.creadores.length) o.creadores = n.creadores;
   if (n.publicador) o.publicador = n.publicador;
   if (n.requisito) o.requisito = n.requisito;
@@ -338,6 +399,7 @@ const paraGuardar = n => {
 const textoLista = () => JSON.stringify({ ...extra, niveles: niveles.map(paraGuardar) }, null, 2) + '\n';
 const sucio = () => textoLista() !== original;
 const usarArchivo = (texto, nuevoSha) => {
+  PEND.clear(); // las imágenes que no se guardaron se descartan junto con lo demás
   const datos = JSON.parse(texto);
   extra = Array.isArray(datos) ? {} : Object.fromEntries(Object.entries(datos).filter(([k]) => k !== 'niveles'));
   niveles = normalizar(Array.isArray(datos) ? datos : datos.niveles);
@@ -353,7 +415,7 @@ const cargar = async () => {
     if (e.status !== 404) throw e;
     // todavía no existe lista.json: se empieza con lo mismo que muestra la página
     // y el archivo se crea al guardar por primera vez
-    extra = {}; niveles = normalizar(RESPALDO); sha = null; original = textoLista(); cambios = [];
+    PEND.clear(); extra = {}; niveles = normalizar(RESPALDO); sha = null; original = textoLista(); cambios = [];
   }
   pintar();
 };
@@ -464,12 +526,25 @@ $('#bNuevo').addEventListener('click', () => abrirForm(-1));
 document.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => irA(b.dataset.tab)));
 
 /* ---------- formulario de un nivel ---------- */
-let editando = -1;
-const mini = () => {
-  const id = idVideo($('#fVideo').value), m = $('#fMini');
-  m.hidden = !id;
-  if (id) m.querySelector('img').src = `https://i.ytimg.com/vi/${encodeURIComponent(id)}/mqdefault.jpg`;
+let editando = -1, portadaForm = '';
+// la vista previa enseña la portada que tendrá el nivel en la lista
+const pintarPortada = () => {
+  const img = $('#fMini img'), aviso = $('#fSinP'), id = idVideo($('#fVideo').value);
+  const src = portadaForm ? srcPortada(portadaForm) : id ? ytMini(id) : '';
+  if (!src) img.removeAttribute('src');
+  else if (img.getAttribute('src') !== src) { delete img.dataset.mal; img.src = src; }
+  const fallo = !!src && img.dataset.mal === src;
+  img.hidden = !src || fallo; aviso.hidden = !!src && !fallo;
+  aviso.textContent = fallo ? 'No se pudo cargar la imagen' : 'Sin portada';
+  $('#fElegir').textContent = portadaForm ? 'Cambiar imagen' : 'Elegir imagen';
+  $('#fQuitarImg').hidden = !portadaForm;
 };
+$('#fMini img').addEventListener('error', () => {
+  const img = $('#fMini img');
+  if (!img.getAttribute('src')) return;
+  img.dataset.mal = img.getAttribute('src');
+  pintarPortada();
+});
 const errorForm = (txt, campo) => {
   const e = $('#eForm');
   e.textContent = txt || ''; e.hidden = !txt;
@@ -483,10 +558,11 @@ const abrirForm = i => {
   $('#fNombre').value = n ? n.nombre : '';
   $('#fVer').value = n ? n.verificador : '';
   $('#fVideo').value = n ? n.video : '';
+  portadaForm = n ? n.portada : '';
   $('#fPos').value = n ? i + 1 : max;
   $('#fPos').max = max;
   $('#fPosAyuda').textContent = `Del 1 al ${max}. El #1 es el más difícil; los demás se recorren solos.`;
-  mini(); errorForm('');
+  pintarPortada(); errorForm('');
   $('#fBorrar').hidden = !n;
   mostrar('form');
   try { history.pushState({ form: true }, ''); } catch (e) {}
@@ -497,7 +573,27 @@ const cerrarForm = () => { mostrar('editor'); pintar(); };
 const salirForm = () => { if (history.state && history.state.form) history.back(); else cerrarForm(); };
 addEventListener('popstate', () => { if (!$('#pForm').hidden) cerrarForm(); });
 
-$('#fVideo').addEventListener('input', mini);
+$('#fVideo').addEventListener('input', pintarPortada);
+$('#fElegir').addEventListener('click', () => $('#fArchivo').click());
+$('#fArchivo').addEventListener('change', async e => {
+  const archivo = e.target.files && e.target.files[0];
+  e.target.value = ''; // para poder elegir la misma imagen otra vez
+  if (!archivo) return;
+  const b = $('#fElegir');
+  b.disabled = true; b.textContent = 'Preparando…';
+  try {
+    const x = await prepararImagen(archivo);
+    const id = Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 6);
+    PEND.set(id, x);
+    portadaForm = 'nueva:' + id;
+    errorForm('');
+  } catch (err) {
+    errorForm(err.message);
+  } finally {
+    b.disabled = false; pintarPortada();
+  }
+});
+$('#fQuitarImg').addEventListener('click', () => { portadaForm = ''; pintarPortada(); });
 $('#fAtras').addEventListener('click', salirForm);
 $('#fCancelar').addEventListener('click', salirForm);
 $('#fBorrar').addEventListener('click', async () => {
@@ -529,6 +625,7 @@ $('#fNivel').addEventListener('submit', e => {
     ...(antes || {}),
     nombre, verificador: ver,
     video: id ? `https://youtu.be/${id}` : '',
+    portada: portadaForm,
     registros: [{ ...(recVer || {}), jugador: ver, progreso: 100 }, ...otros],
   };
   const antesTexto = antes ? JSON.stringify(paraGuardar(antes)) : '';
@@ -549,6 +646,7 @@ const guardar = async (encima = false) => {
   ocupado = true; pintarBarra();
   let conflicto = false;
   try {
+    await subirPortadas();
     const cuerpo = { message: mensaje(), content: aBase64(textoLista()) };
     if (cfg.apodo) cuerpo.author = cuerpo.committer = { name: cfg.apodo, email: 'editor@demonlist.invalid' };
     const usar = encima ? await shaActual() : sha;
