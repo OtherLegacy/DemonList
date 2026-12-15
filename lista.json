@@ -32,6 +32,36 @@
           "progreso": 100
         }
       ]
+    },
+    {
+      "nombre": "NIF",
+      "verificador": "Larana",
+      "registros": [
+        {
+          "jugador": "Larana",
+          "progreso": 100
+        }
+      ]
+    },
+    {
+      "nombre": "Stay With Meee",
+      "verificador": "Ernobryk",
+      "registros": [
+        {
+          "jugador": "Ernobryk",
+          "progreso": 100
+        }
+      ]
+    },
+    {
+      "nombre": "Eceras",
+      "verificador": "Rebiek",
+      "registros": [
+        {
+          "jugador": "Rebiek",
+          "progreso": 100
+        }
+      ]
     }
   ]
 }
