@@ -87,6 +87,17 @@
           "progreso": 100
         }
       ]
+    },
+    {
+      "nombre": "Electroman Trilogy",
+      "verificador": "Santino377066",
+      "portada": "portadas/my4t5afs-amif.jpg",
+      "registros": [
+        {
+          "jugador": "Santino377066",
+          "progreso": 100
+        }
+      ]
     }
   ]
 }
