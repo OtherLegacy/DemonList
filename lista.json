@@ -98,6 +98,17 @@
           "progreso": 100
         }
       ]
+    },
+    {
+      "nombre": "Final GDPS",
+      "verificador": "Nevoll",
+      "portada": "portadas/my4teqor-bhs1.jpg",
+      "registros": [
+        {
+          "jugador": "Nevoll",
+          "progreso": 100
+        }
+      ]
     }
   ]
 }
