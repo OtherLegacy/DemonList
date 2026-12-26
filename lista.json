@@ -76,6 +76,17 @@
           "progreso": 100
         }
       ]
+    },
+    {
+      "nombre": "Exotic Delusion",
+      "verificador": "Slayennz",
+      "portada": "portadas/my4sy57s-9i04.jpg",
+      "registros": [
+        {
+          "jugador": "Slayennz",
+          "progreso": 100
+        }
+      ]
     }
   ]
 }
