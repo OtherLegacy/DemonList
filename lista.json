@@ -144,6 +144,28 @@
       ]
     },
     {
+      "nombre": "BloodMark Hell",
+      "verificador": "Otherlevels",
+      "portada": "portadas/my7jgs1f-58ym.jpg",
+      "registros": [
+        {
+          "jugador": "Otherlevels",
+          "progreso": 100
+        }
+      ]
+    },
+    {
+      "nombre": "Energy Dance",
+      "verificador": "Otherlevels",
+      "portada": "portadas/my7jj50q-4bts.jpg",
+      "registros": [
+        {
+          "jugador": "Otherlevels",
+          "progreso": 100
+        }
+      ]
+    },
+    {
       "nombre": "Speed Of The Server",
       "verificador": "Hitagi",
       "portada": "portadas/my7iv29b-4qjz.jpg",
@@ -183,28 +205,6 @@
       "registros": [
         {
           "jugador": "CublCuboCubo",
-          "progreso": 100
-        }
-      ]
-    },
-    {
-      "nombre": "BloodMark Hell",
-      "verificador": "Otherlevels",
-      "portada": "portadas/my7jgs1f-58ym.jpg",
-      "registros": [
-        {
-          "jugador": "Otherlevels",
-          "progreso": 100
-        }
-      ]
-    },
-    {
-      "nombre": "Energy Dance",
-      "verificador": "Otherlevels",
-      "portada": "portadas/my7jj50q-4bts.jpg",
-      "registros": [
-        {
-          "jugador": "Otherlevels",
           "progreso": 100
         }
       ]
