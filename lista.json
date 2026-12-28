@@ -23,23 +23,23 @@
       ]
     },
     {
-      "nombre": "CHIL",
-      "verificador": "neuu",
-      "video": "https://youtu.be/xjPyo4Fochk",
-      "registros": [
-        {
-          "jugador": "neuu",
-          "progreso": 100
-        }
-      ]
-    },
-    {
       "nombre": "Invisible Electroman Adventures",
       "verificador": "Shion",
       "video": "https://youtu.be/HZc1TM_nZpM",
       "registros": [
         {
           "jugador": "Shion",
+          "progreso": 100
+        }
+      ]
+    },
+    {
+      "nombre": "CHIL",
+      "verificador": "neuu",
+      "video": "https://youtu.be/xjPyo4Fochk",
+      "registros": [
+        {
+          "jugador": "neuu",
           "progreso": 100
         }
       ]
