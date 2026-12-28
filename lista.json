@@ -212,6 +212,7 @@
     {
       "nombre": "Permafrost",
       "verificador": "CublCuboCubo",
+      "portada": "portadas/my7klgjz-a3os.jpg",
       "registros": [
         {
           "jugador": "CublCuboCubo",
@@ -225,6 +226,17 @@
       "registros": [
         {
           "jugador": "Ernobryk",
+          "progreso": 100
+        }
+      ]
+    },
+    {
+      "nombre": "Haze",
+      "verificador": "Otherlevels",
+      "portada": "portadas/my7kmgdu-871k.jpg",
+      "registros": [
+        {
+          "jugador": "Otherlevels",
           "progreso": 100
         }
       ]
