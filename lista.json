@@ -12,6 +12,27 @@
       ]
     },
     {
+      "nombre": "TWII",
+      "verificador": "Añoña",
+      "video": "https://youtu.be/bbe7t0vUd2c",
+      "registros": [
+        {
+          "jugador": "Añoña",
+          "progreso": 100
+        }
+      ]
+    },
+    {
+      "nombre": "Donnah",
+      "verificador": "Qobaah",
+      "registros": [
+        {
+          "jugador": "Qobaah",
+          "progreso": 100
+        }
+      ]
+    },
+    {
       "nombre": "Invisible Electroman Adventures",
       "verificador": "Shion",
       "video": "https://youtu.be/HZc1TM_nZpM",
@@ -26,17 +47,6 @@
       "nombre": "Caramellwave Rebirth",
       "verificador": "Añoña",
       "video": "https://youtu.be/ChNFe028o1c",
-      "registros": [
-        {
-          "jugador": "Añoña",
-          "progreso": 100
-        }
-      ]
-    },
-    {
-      "nombre": "TWII",
-      "verificador": "Añoña",
-      "video": "https://youtu.be/bbe7t0vUd2c",
       "registros": [
         {
           "jugador": "Añoña",
@@ -116,16 +126,6 @@
       "registros": [
         {
           "jugador": "Otherlevels",
-          "progreso": 100
-        }
-      ]
-    },
-    {
-      "nombre": "Donnah",
-      "verificador": "Qobaah",
-      "registros": [
-        {
-          "jugador": "Qobaah",
           "progreso": 100
         }
       ]
@@ -246,16 +246,6 @@
       "registros": [
         {
           "jugador": "Ernobryk",
-          "progreso": 100
-        }
-      ]
-    },
-    {
-      "nombre": "TWII",
-      "verificador": "Añoña",
-      "registros": [
-        {
-          "jugador": "Añoña",
           "progreso": 100
         }
       ]
