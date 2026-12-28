@@ -166,20 +166,20 @@
       ]
     },
     {
-      "nombre": "Speed Of The Server",
-      "verificador": "Hitagi",
-      "portada": "portadas/my7iv29b-4qjz.jpg",
+      "nombre": "Cubeclysm",
+      "verificador": "CublCuboCubo",
+      "portada": "portadas/my7jccx9-qdda.jpg",
       "registros": [
         {
-          "jugador": "Hitagi",
+          "jugador": "CublCuboCubo",
           "progreso": 100
         }
       ]
     },
     {
-      "nombre": "Tidal W*bos",
+      "nombre": "Speed Of The Server",
       "verificador": "Hitagi",
-      "portada": "portadas/my7j0j8n-msvy.jpg",
+      "portada": "portadas/my7iv29b-4qjz.jpg",
       "registros": [
         {
           "jugador": "Hitagi",
@@ -199,9 +199,9 @@
       ]
     },
     {
-      "nombre": "Cubeclysm",
+      "nombre": "Permafrost",
       "verificador": "CublCuboCubo",
-      "portada": "portadas/my7jccx9-qdda.jpg",
+      "portada": "portadas/my7klgjz-a3os.jpg",
       "registros": [
         {
           "jugador": "CublCuboCubo",
@@ -210,12 +210,12 @@
       ]
     },
     {
-      "nombre": "Permafrost",
-      "verificador": "CublCuboCubo",
-      "portada": "portadas/my7klgjz-a3os.jpg",
+      "nombre": "Tidal W*bos",
+      "verificador": "Hitagi",
+      "portada": "portadas/my7j0j8n-msvy.jpg",
       "registros": [
         {
-          "jugador": "CublCuboCubo",
+          "jugador": "Hitagi",
           "progreso": 100
         }
       ]
