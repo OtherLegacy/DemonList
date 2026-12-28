@@ -56,6 +56,17 @@
       ]
     },
     {
+      "nombre": "Sonic Wave X",
+      "verificador": "Santino377066",
+      "portada": "portadas/my7k5alw-qua0.jpg",
+      "registros": [
+        {
+          "jugador": "Santino377066",
+          "progreso": 100
+        }
+      ]
+    },
+    {
       "nombre": "NIF",
       "verificador": "Larana",
       "portada": "portadas/mxp40v5w-9et4.jpg",
@@ -205,17 +216,6 @@
       "registros": [
         {
           "jugador": "Otherlevels",
-          "progreso": 100
-        }
-      ]
-    },
-    {
-      "nombre": "Sonic Wave X",
-      "verificador": "Santino377066",
-      "portada": "portadas/my7k5alw-qua0.jpg",
-      "registros": [
-        {
-          "jugador": "Santino377066",
           "progreso": 100
         }
       ]
