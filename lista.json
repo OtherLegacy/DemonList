@@ -109,17 +109,6 @@
           "progreso": 100
         }
       ]
-    },
-    {
-      "nombre": "Test",
-      "verificador": "Test",
-      "portada": "portadas/my526ikg-hhyg.jpg",
-      "registros": [
-        {
-          "jugador": "Test",
-          "progreso": 100
-        }
-      ]
     }
   ]
 }
