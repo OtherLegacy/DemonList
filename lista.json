@@ -45,17 +45,6 @@
       ]
     },
     {
-      "nombre": "TWII",
-      "verificador": "Añoña",
-      "video": "https://youtu.be/bbe7t0vUd2c",
-      "registros": [
-        {
-          "jugador": "Añoña",
-          "progreso": 100
-        }
-      ]
-    },
-    {
       "nombre": "Caramellwave Rebirth",
       "verificador": "Añoña",
       "video": "https://youtu.be/ChNFe028o1c",
@@ -117,17 +106,6 @@
       "registros": [
         {
           "jugador": "Santino377066",
-          "progreso": 100
-        }
-      ]
-    },
-    {
-      "nombre": "Final GDPS",
-      "verificador": "Nevoll",
-      "portada": "portadas/my4teqor-bhs1.jpg",
-      "registros": [
-        {
-          "jugador": "Nevoll",
           "progreso": 100
         }
       ]
