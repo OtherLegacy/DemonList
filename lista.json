@@ -177,6 +177,17 @@
       ]
     },
     {
+      "nombre": "Permafrost",
+      "verificador": "CublCuboCubo",
+      "portada": "portadas/my7klgjz-a3os.jpg",
+      "registros": [
+        {
+          "jugador": "CublCuboCubo",
+          "progreso": 100
+        }
+      ]
+    },
+    {
       "nombre": "Speed Of The Server",
       "verificador": "Hitagi",
       "portada": "portadas/my7iv29b-4qjz.jpg",
@@ -194,17 +205,6 @@
       "registros": [
         {
           "jugador": "Hitagi",
-          "progreso": 100
-        }
-      ]
-    },
-    {
-      "nombre": "Permafrost",
-      "verificador": "CublCuboCubo",
-      "portada": "portadas/my7klgjz-a3os.jpg",
-      "registros": [
-        {
-          "jugador": "CublCuboCubo",
           "progreso": 100
         }
       ]
