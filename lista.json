@@ -122,17 +122,6 @@
       ]
     },
     {
-      "nombre": "Ballscapes",
-      "verificador": "Otherlevels",
-      "portada": "portadas/my7icwk3-m5ft.jpg",
-      "registros": [
-        {
-          "jugador": "Otherlevels",
-          "progreso": 100
-        }
-      ]
-    },
-    {
       "nombre": "One Night Walk",
       "verificador": "Hitagi",
       "portada": "portadas/my7im4d5-spa9.jpg",
@@ -158,6 +147,17 @@
       "nombre": "Energy Dance",
       "verificador": "Otherlevels",
       "portada": "portadas/my7jj50q-4bts.jpg",
+      "registros": [
+        {
+          "jugador": "Otherlevels",
+          "progreso": 100
+        }
+      ]
+    },
+    {
+      "nombre": "Ballscapes",
+      "verificador": "Otherlevels",
+      "portada": "portadas/my7icwk3-m5ft.jpg",
       "registros": [
         {
           "jugador": "Otherlevels",
