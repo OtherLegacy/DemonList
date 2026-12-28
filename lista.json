@@ -33,6 +33,16 @@
       ]
     },
     {
+      "nombre": "CHIL",
+      "verificador": "neuu",
+      "registros": [
+        {
+          "jugador": "neuu",
+          "progreso": 100
+        }
+      ]
+    },
+    {
       "nombre": "Invisible Electroman Adventures",
       "verificador": "Shion",
       "video": "https://youtu.be/HZc1TM_nZpM",
@@ -126,16 +136,6 @@
       "registros": [
         {
           "jugador": "Otherlevels",
-          "progreso": 100
-        }
-      ]
-    },
-    {
-      "nombre": "CHIL",
-      "verificador": "neuu",
-      "registros": [
-        {
-          "jugador": "neuu",
           "progreso": 100
         }
       ]
