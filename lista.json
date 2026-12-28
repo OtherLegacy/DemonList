@@ -221,22 +221,23 @@
       ]
     },
     {
-      "nombre": "To you",
-      "verificador": "Ernobryk",
-      "registros": [
-        {
-          "jugador": "Ernobryk",
-          "progreso": 100
-        }
-      ]
-    },
-    {
       "nombre": "Haze",
       "verificador": "Otherlevels",
       "portada": "portadas/my7kmgdu-871k.jpg",
       "registros": [
         {
           "jugador": "Otherlevels",
+          "progreso": 100
+        }
+      ]
+    },
+    {
+      "nombre": "To you",
+      "verificador": "Ernobryk",
+      "portada": "portadas/my7ksoay-u8e9.jpg",
+      "registros": [
+        {
+          "jugador": "Ernobryk",
           "progreso": 100
         }
       ]
