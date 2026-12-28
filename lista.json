@@ -34,23 +34,23 @@
       ]
     },
     {
-      "nombre": "TWII",
-      "verificador": "Añoña",
-      "video": "https://youtu.be/bbe7t0vUd2c",
-      "registros": [
-        {
-          "jugador": "Añoña",
-          "progreso": 100
-        }
-      ]
-    },
-    {
       "nombre": "Invisible Electroman Adventures",
       "verificador": "Shion",
       "video": "https://youtu.be/HZc1TM_nZpM",
       "registros": [
         {
           "jugador": "Shion",
+          "progreso": 100
+        }
+      ]
+    },
+    {
+      "nombre": "TWII",
+      "verificador": "Añoña",
+      "video": "https://youtu.be/bbe7t0vUd2c",
+      "registros": [
+        {
+          "jugador": "Añoña",
           "progreso": 100
         }
       ]
