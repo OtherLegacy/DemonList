@@ -12,17 +12,6 @@
       ]
     },
     {
-      "nombre": "TWII",
-      "verificador": "Añoña",
-      "video": "https://youtu.be/bbe7t0vUd2c",
-      "registros": [
-        {
-          "jugador": "Añoña",
-          "progreso": 100
-        }
-      ]
-    },
-    {
       "nombre": "Donnah",
       "verificador": "Qobaah",
       "video": "https://youtu.be/j4_IpaFAZB0",
@@ -40,6 +29,17 @@
       "registros": [
         {
           "jugador": "neuu",
+          "progreso": 100
+        }
+      ]
+    },
+    {
+      "nombre": "TWII",
+      "verificador": "Añoña",
+      "video": "https://youtu.be/bbe7t0vUd2c",
+      "registros": [
+        {
+          "jugador": "Añoña",
           "progreso": 100
         }
       ]
