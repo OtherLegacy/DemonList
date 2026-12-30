@@ -56,6 +56,17 @@
       ]
     },
     {
+      "nombre": "Bodrio3302",
+      "verificador": "Slayennz",
+      "portada": "portadas/myari1op-9vmx.jpg",
+      "registros": [
+        {
+          "jugador": "Slayennz",
+          "progreso": 100
+        }
+      ]
+    },
+    {
       "nombre": "Sonic Wave X",
       "verificador": "Santino377066",
       "portada": "portadas/my7k5alw-qua0.jpg",
@@ -145,6 +156,17 @@
       ]
     },
     {
+      "nombre": "Clutterfunk v2",
+      "verificador": "BocChiToNatsuki",
+      "portada": "portadas/myargzoy-l8t1.jpg",
+      "registros": [
+        {
+          "jugador": "BocChiToNatsuki",
+          "progreso": 100
+        }
+      ]
+    },
+    {
       "nombre": "BloodMark Hell",
       "verificador": "Otherlevels",
       "portada": "portadas/my7jgs1f-58ym.jpg",
@@ -217,6 +239,17 @@
       "registros": [
         {
           "jugador": "Hitagi",
+          "progreso": 100
+        }
+      ]
+    },
+    {
+      "nombre": "GeoStep",
+      "verificador": "Tangerine",
+      "portada": "portadas/myarfnd8-ggrz.jpg",
+      "registros": [
+        {
+          "jugador": "Tangerine",
           "progreso": 100
         }
       ]
