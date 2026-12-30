@@ -67,6 +67,18 @@
       ]
     },
     {
+      "nombre": "Achernus Circles",
+      "verificador": "Gregory777",
+      "video": "https://youtu.be/HKIz4ADuBMY",
+      "portada": "portadas/myarcbal-9wpx.jpg",
+      "registros": [
+        {
+          "jugador": "Gregory777",
+          "progreso": 100
+        }
+      ]
+    },
+    {
       "nombre": "NIF",
       "verificador": "Larana",
       "portada": "portadas/mxp40v5w-9et4.jpg",
